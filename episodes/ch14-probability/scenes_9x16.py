@@ -95,7 +95,7 @@ class ProbabilityActive9x16(Scene):
             card_box(3.0, 1.5, GREEN),
             te_text("1H+1T = 2/4\n(50%!)", size=27, color=GREEN, weight="BOLD"),
         ).move_to(RIGHT * 1.7 + DOWN * 0.55 + sx)
-        vas = build_character("vasishta", mood="aha", radius=0.58).move_to(DOWN * 2.9 + LEFT * 1.8 + sx)
+        vas = build_character("vasista", mood="aha", radius=0.58).move_to(DOWN * 2.9 + LEFT * 1.8 + sx)
         lbl_v = te_text("ఒకటి DOUBLE likely!", size=26, color=CYAN, weight="BOLD", max_width=4.0).next_to(vas, RIGHT, buff=0.25)
 
         self.add(head, c1, c2, b_hh, b_ht, vas, lbl_v)
@@ -111,9 +111,9 @@ class ProbabilityActive9x16(Scene):
 
         # --- 7.0 -> 15.0s: VEERA TRAP & MYTHILI SPLIT ---
         self.play(FadeOut(VGroup(head, c1, c2, b_hh, b_ht, lbl_v)), FadeOut(vas), run_time=0.4)
-        veera = build_character("veera", mood="trap", radius=0.60).move_to(UP * 3.1 + LEFT * 2.1 + sx)
-        vq = te_text("Veera:\nHH, HT, TT — 1/3 కదా?", size=27, color=CORAL, weight="BOLD", max_width=4.2).next_to(veera, RIGHT, buff=0.2)
-        self.play(safe_fade_in(veera, run_time=0.35), safe_fade_in(vq, run_time=0.35))
+        mahaveer = build_character("mahaveer", mood="trap", radius=0.60).move_to(UP * 3.1 + LEFT * 2.1 + sx)
+        vq = te_text("Mahaveer:\nHH, HT, TT — 1/3 కదా?", size=27, color=CORAL, weight="BOLD", max_width=4.2).next_to(mahaveer, RIGHT, buff=0.2)
+        self.play(safe_fade_in(mahaveer, run_time=0.35), safe_fade_in(vq, run_time=0.35))
         safe_sfx(self, "assets/sfx/boing.wav")
         self.play(vq.animate.shift(RIGHT * 0.14), rate_func=rate_functions.wiggle, run_time=0.6)
         self.wait(1.7)
@@ -133,7 +133,7 @@ class ProbabilityActive9x16(Scene):
         self.wait(2.7)  # t = 15.0s
 
         # --- 15.0 -> 24.0s: 8-MARK DICE ARENA (6x6 GLOWING DIAGONAL) ---
-        self.play(FadeOut(VGroup(vq, tiles, split_msg)), FadeOut(veera), FadeOut(myth), run_time=0.4)
+        self.play(FadeOut(VGroup(vq, tiles, split_msg)), FadeOut(mahaveer), FadeOut(myth), run_time=0.4)
         d1 = make_die(3, GREEN, 0.95).move_to(LEFT * 0.8 + UP * 3.5 + sx)
         d2 = make_die(5, AMBER, 0.95).move_to(RIGHT * 0.8 + UP * 3.5 + sx)
         d_head = te_text("2 Dice → n(S) = 36", size=31, color=CYAN, weight="BOLD", max_width=SAFE_9X16_MAX_W).move_to(UP * 2.45 + sx)

@@ -8,7 +8,7 @@ Zero-credit, mobile-first **Manim CE + Expressive Vector Cast + Synthesized SFX*
 
 ## Structure
 - `shared/theme.py` — Unified dark-navy tokens, `Noto Sans Telugu` safe Pango helper (`FadeIn`, never glyph-splitting `Write`), and `9:16` Shorts safe-zone margins.
-- `shared/characters.py` — Expressive flat-vector cast rigs (**Vasishta Sir, Rama, Mythili, Aadi, Veera**) with moods (`happy`, `trap`, `aha`), automatic PNG override guards (`assets/characters/<name>.png`), `speak_bounce`, and `safe_sfx`.
+- `shared/characters.py` — Expressive flat-vector cast rigs (**Vasista Sir, Rama, Mythili, Adi, Mahaveer**) with moods (`happy`, `trap`, `aha`), automatic PNG override guards (`assets/characters/<name>.png`), `speak_bounce`, and `safe_sfx`.
 - `assets/sfx/generate_sfx.py` — Pure-Python stdlib WAV synthesizer generating `coin.wav`, `boing.wav`, `pop.wav`, `tick.wav`, `ding.wav`, and `whoosh.wav` right inside CI.
 - `episodes/ch14-probability/` — **Active 2.0 Pilot** (AP SSC Class 10, 13 Marks):
   - `script.md` — 4-beat retention curve + character voice guide

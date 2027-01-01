@@ -61,7 +61,7 @@ def pause_beat(scene, seconds: float = 3.0):
 
 
 class Scene01CoinParadox(SlideBase):
-    """2-Coin Paradox: HH (25%) vs 1H+1T (50%) vs Veera's 1/3 trap."""
+    """2-Coin Paradox: HH (25%) vs 1H+1T (50%) vs Mahaveer's 1/3 trap."""
 
     def construct(self):
         pill = brand_pill("V R TOGETHER • CH 14 PROBABILITY").to_edge(UP, buff=0.35)
@@ -79,8 +79,8 @@ class Scene01CoinParadox(SlideBase):
             for t in ["HH", "HT", "TH", "TT"]
         ]).arrange(RIGHT, buff=0.45).shift(UP * 0.2)
 
-        vas = build_character("vasishta", mood="aha", radius=0.62).shift(LEFT * 5.2 + DOWN * 2.5)
-        veera = build_character("veera", mood="trap", radius=0.62).shift(LEFT * 3.5 + DOWN * 2.5)
+        vas = build_character("vasista", mood="aha", radius=0.62).shift(LEFT * 5.2 + DOWN * 2.5)
+        mahaveer = build_character("mahaveer", mood="trap", radius=0.62).shift(LEFT * 3.5 + DOWN * 2.5)
         myth = build_character("mythili", mood="aha", radius=0.62).shift(RIGHT * 4.5 + DOWN * 2.5)
 
         summary = te_text(
@@ -89,8 +89,8 @@ class Scene01CoinParadox(SlideBase):
         ).shift(DOWN * 2.5 + RIGHT * 0.1)
 
         safe_sfx(self, "assets/sfx/coin.wav")
-        self.play(safe_fade_in(tiles, run_time=0.7), safe_fade_in(Group(vas, veera, myth), run_time=0.5))
-        speak_bounce(self, veera, run_time=0.45)
+        self.play(safe_fade_in(tiles, run_time=0.7), safe_fade_in(Group(vas, mahaveer, myth), run_time=0.5))
+        speak_bounce(self, mahaveer, run_time=0.45)
         self.play(Circumscribe(tiles[1:3], color=GREEN, buff=0.14), safe_fade_in(summary, run_time=0.5))
         speak_bounce(self, myth, run_time=0.45)
         pause_beat(self, 3.0)
@@ -180,7 +180,7 @@ class Scene04ValuesAndChallenge(SlideBase):
     """Values closing & bridge to live Probability lab."""
 
     def construct(self):
-        v = build_character("vasishta", mood="happy", radius=0.72).shift(UP * 2.2)
+        v = build_character("vasista", mood="happy", radius=0.72).shift(UP * 2.2)
         msg = te_text(
             "Probability భయం కాదు — స్పష్టమైన నిర్ణయం తీసుకునే శక్తి!\n"
             "Comment Challenge: P(win) = 0.35 → P(not win) = ?",

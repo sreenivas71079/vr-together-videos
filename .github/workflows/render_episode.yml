@@ -26,10 +26,20 @@ on:
         default: true
         type: boolean
       enable_sfx:
-        description: "Generate zero-credit synthesized WAV SFX before rendering"
+        description: "Generate zero-credit WAV SFX (coin/boing/pop/tick/ding/whoosh)"
         required: true
         default: true
         type: boolean
+      enable_bgm:
+        description: "Mix soothing looping brand BGM underneath video"
+        required: true
+        default: true
+        type: boolean
+      bgm_volume:
+        description: "Brand BGM bed level (0.14 gentle under voice, 0.30 music-only)"
+        required: false
+        default: "0.22"
+        type: string
       scene_name:
         description: "Optional single scene class override (leave blank for defaults)"
         required: false
@@ -59,9 +69,14 @@ jobs:
       - name: Install Manim CE (zero-credit free stack)
         run: pip install --quiet manim
 
-      - name: Generate zero-credit WAV sound effects
-        if: ${{ inputs.enable_sfx }}
-        run: python3 assets/sfx/generate_sfx.py
+      - name: Generate zero-credit SFX & soothing brand BGM
+        run: |
+          if [ "${{ inputs.enable_sfx }}" = "true" ]; then
+            python3 assets/sfx/generate_sfx.py
+          fi
+          if [ "${{ inputs.enable_bgm }}" = "true" ]; then
+            python3 assets/audio/generate_bgm.py
+          fi
 
       - name: Render requested scenes
         env:
@@ -69,10 +84,51 @@ jobs:
           FMT: ${{ inputs.format }}
           QUAL: ${{ inputs.quality }}
           BURN: ${{ inputs.burn_captions }}
+          BGM: ${{ inputs.enable_bgm }}
+          BGM_VOL: ${{ inputs.bgm_volume }}
           SCENE: ${{ inputs.scene_name }}
         run: |
           mkdir -p dist
           EP="episodes/${SLUG}"
+          BGM_WAV="assets/audio/vr_together_bgm_loop.wav"
+
+          mix_and_export() {
+            local IN_VID="$1"
+            local OUT_VID="$2"
+            local VOICE_FILE="$3"
+            local DO_SUBS="$4"
+            local VF_ARG=()
+
+            if [ "$DO_SUBS" = "true" ] && [ -f "${EP}/captions.srt" ]; then
+              VF_ARG=(-vf "subtitles=${EP}/captions.srt:force_style='FontName=Noto Sans Telugu,FontSize=14,MarginV=120,PrimaryColour=&H00FFFFFF,OutlineColour=&H00060B16,Outline=2'")
+            fi
+
+            local DUR
+            DUR=$(ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 "$IN_VID")
+            local FADE_ST
+            FADE_ST=$(python3 -c "d=float('${DUR}'); print(max(0.0, d-2.0))")
+
+            local HAS_SFX
+            HAS_SFX=$(ffprobe -v error -select_streams a -show_entries stream=codec_type -of csv=p=0 "$IN_VID" | head -n 1)
+
+            if [ "$BGM" = "true" ] && [ -f "$BGM_WAV" ] && [ -f "$VOICE_FILE" ]; then
+              ffmpeg -y -i "$IN_VID" -i "$VOICE_FILE" -stream_loop -1 -i "$BGM_WAV" \
+                -filter_complex "[2:a]volume=${BGM_VOL},afade=t=in:st=0:d=1.2,afade=t=out:st=${FADE_ST}:d=2.0[bg];[1:a][bg]amix=inputs=2:duration=first:dropout_transition=2[a]" \
+                -map 0:v -map "[a]" "${VF_ARG[@]}" -c:v libx264 -crf 23 -preset medium -c:a aac -shortest -movflags +faststart "$OUT_VID"
+            elif [ "$BGM" = "true" ] && [ -f "$BGM_WAV" ] && [ -n "$HAS_SFX" ]; then
+              ffmpeg -y -i "$IN_VID" -stream_loop -1 -i "$BGM_WAV" \
+                -filter_complex "[1:a]volume=${BGM_VOL},afade=t=in:st=0:d=1.2,afade=t=out:st=${FADE_ST}:d=2.0[bg];[0:a][bg]amix=inputs=2:duration=first:dropout_transition=2[a]" \
+                -map 0:v -map "[a]" "${VF_ARG[@]}" -c:v libx264 -crf 23 -preset medium -c:a aac -shortest -movflags +faststart "$OUT_VID"
+            elif [ "$BGM" = "true" ] && [ -f "$BGM_WAV" ]; then
+              ffmpeg -y -i "$IN_VID" -stream_loop -1 -i "$BGM_WAV" \
+                -filter_complex "[1:a]volume=${BGM_VOL},afade=t=in:st=0:d=1.2,afade=t=out:st=${FADE_ST}:d=2.0[a]" \
+                -map 0:v -map "[a]" "${VF_ARG[@]}" -c:v libx264 -crf 23 -preset medium -c:a aac -shortest -movflags +faststart "$OUT_VID"
+            elif [ -f "$VOICE_FILE" ]; then
+              ffmpeg -y -i "$IN_VID" -i "$VOICE_FILE" -map 0:v -map 1:a "${VF_ARG[@]}" -c:v libx264 -crf 23 -preset medium -c:a aac -shortest -movflags +faststart "$OUT_VID"
+            else
+              ffmpeg -y -i "$IN_VID" "${VF_ARG[@]}" -c:v libx264 -crf 23 -preset medium -c:a aac -movflags +faststart "$OUT_VID"
+            fi
+          }
 
           if [ "$FMT" = "9x16" ] || [ "$FMT" = "both" ]; then
             TARGET_9X16="${SCENE:-ProbabilityActive9x16}"
@@ -82,19 +138,7 @@ jobs:
               manim -qh -r 1080,1920 --fps 30 "${EP}/scenes_9x16.py" "$TARGET_9X16" -o reel_raw.mp4
             fi
             RAW=$(find media -name "reel_raw.mp4" | head -n 1)
-            if [ -f "${EP}/audio_9x16.m4a" ]; then
-              MUX=(-i "$RAW" -i "${EP}/audio_9x16.m4a" -map 0:v -map 1:a -c:a aac -shortest)
-            else
-              MUX=(-i "$RAW" -c:a aac)
-            fi
-            if [ "$BURN" = "true" ] && [ -f "${EP}/captions.srt" ]; then
-              ffmpeg -y "${MUX[@]}" \
-                -vf "subtitles=${EP}/captions.srt:force_style='FontName=Noto Sans Telugu,FontSize=14,MarginV=120,PrimaryColour=&H00FFFFFF,OutlineColour=&H00060B16,Outline=2'" \
-                -c:v libx264 -crf 23 -preset medium -movflags +faststart \
-                "dist/${SLUG}_9x16_${QUAL}.mp4"
-            else
-              ffmpeg -y "${MUX[@]}" -c:v libx264 -crf 23 -preset medium -movflags +faststart "dist/${SLUG}_9x16_${QUAL}.mp4"
-            fi
+            mix_and_export "$RAW" "dist/${SLUG}_9x16_${QUAL}.mp4" "${EP}/audio_9x16.m4a" "$BURN"
           fi
 
           if [ "$FMT" = "16x9" ] || [ "$FMT" = "both" ]; then
@@ -105,7 +149,10 @@ jobs:
             fi
             TARGETS="${SCENE:-Scene01CoinParadox Scene02DiceArena Scene03FaceCardsTrap Scene04ValuesAndChallenge}"
             manim $RES "${EP}/scenes_16x9.py" $TARGETS
-            find media/videos/scenes_16x9 -name "Scene*.mp4" ! -path "*partial_movie_files*" -exec cp {} dist/ \;
+            for F in $(find media/videos/scenes_16x9 -name "Scene*.mp4" ! -path "*partial_movie_files*"); do
+              BASE=$(basename "$F")
+              mix_and_export "$F" "dist/${SLUG}_${BASE}" "${EP}/audio_16x9.m4a" "false"
+            done
           fi
 
           ls -lh dist/
