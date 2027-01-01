@@ -15,15 +15,20 @@ on:
         type: choice
         options: ["9x16", "16x9", "both"]
       quality:
-        description: "draft = fast low-res preview | final = high-res release"
+        description: "draft = fast 720p preview | final = 1080p release"
         required: true
         default: "draft"
         type: choice
         options: ["draft", "final"]
-      burn_captions:
-        description: "Burn Telugu captions.srt into 9:16 video"
+      enable_voice:
+        description: "Generate zero-credit Telugu+English neural voiceover (edge-tts)"
         required: true
         default: true
+        type: boolean
+      burn_captions:
+        description: "Burn extra SRT overlay (off by default — Manim bubbles are built in)"
+        required: true
+        default: false
         type: boolean
       enable_sfx:
         description: "Generate zero-credit WAV SFX (coin/boing/pop/tick/ding/whoosh)"
@@ -36,9 +41,9 @@ on:
         default: true
         type: boolean
       bgm_volume:
-        description: "Brand BGM bed level (0.14 gentle under voice, 0.30 music-only)"
+        description: "Brand BGM bed level (0.14 soft under voice)"
         required: false
-        default: "0.22"
+        default: "0.14"
         type: string
       scene_name:
         description: "Optional single scene class override (leave blank for defaults)"
@@ -66,16 +71,21 @@ jobs:
             fonts-noto-core fonts-noto-ui-core
           fc-cache -f
 
-      - name: Install Manim CE (zero-credit free stack)
-        run: pip install --quiet manim
+      - name: Install Manim CE & edge-tts (zero-credit free stack)
+        run: pip install --quiet manim edge-tts
 
-      - name: Generate zero-credit SFX & soothing brand BGM
+      - name: Generate zero-credit SFX, soothing BGM & multi-character voiceover
+        env:
+          SLUG: ${{ inputs.episode_slug }}
         run: |
           if [ "${{ inputs.enable_sfx }}" = "true" ]; then
             python3 assets/sfx/generate_sfx.py
           fi
           if [ "${{ inputs.enable_bgm }}" = "true" ]; then
             python3 assets/audio/generate_bgm.py
+          fi
+          if [ "${{ inputs.enable_voice }}" = "true" ] && [ -f "episodes/${SLUG}/generate_voice.py" ]; then
+            python3 "episodes/${SLUG}/generate_voice.py"
           fi
 
       - name: Render requested scenes
@@ -106,34 +116,34 @@ jobs:
             local DUR
             DUR=$(ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 "$IN_VID")
             local FADE_ST
-            FADE_ST=$(python3 -c "d=float('${DUR}'); print(max(0.0, d-2.0))")
+            FADE_ST=$(python3 -c "d=float('${DUR}'); print(max(0.0, d-2.5))")
 
             local HAS_SFX
             HAS_SFX=$(ffprobe -v error -select_streams a -show_entries stream=codec_type -of csv=p=0 "$IN_VID" | head -n 1)
 
-            if [ "$BGM" = "true" ] && [ -f "$BGM_WAV" ] && [ -f "$VOICE_FILE" ]; then
+            if [ "$BGM" = "true" ] && [ -f "$BGM_WAV" ] && [ -f "$VOICE_FILE" ] && [ -n "$HAS_SFX" ]; then
               ffmpeg -y -i "$IN_VID" -i "$VOICE_FILE" -stream_loop -1 -i "$BGM_WAV" \
-                -filter_complex "[2:a]volume=${BGM_VOL},afade=t=in:st=0:d=1.2,afade=t=out:st=${FADE_ST}:d=2.0[bg];[1:a][bg]amix=inputs=2:duration=first:dropout_transition=2[a]" \
-                -map 0:v -map "[a]" "${VF_ARG[@]}" -c:v libx264 -crf 23 -preset medium -c:a aac -shortest -movflags +faststart "$OUT_VID"
+                -filter_complex "[0:a]volume=0.65[sfx];[1:a]volume=1.18[vox];[2:a]volume=${BGM_VOL},afade=t=in:st=0:d=1.2,afade=t=out:st=${FADE_ST}:d=2.5[bg];[vox][sfx][bg]amix=inputs=3:duration=first:normalize=0:dropout_transition=2,alimiter=limit=0.95[a]" \
+                -map 0:v -map "[a]" "${VF_ARG[@]}" -c:v libx264 -crf 23 -preset medium -pix_fmt yuv420p -c:a aac -b:a 128k -shortest -movflags +faststart "$OUT_VID"
+            elif [ "$BGM" = "true" ] && [ -f "$BGM_WAV" ] && [ -f "$VOICE_FILE" ]; then
+              ffmpeg -y -i "$IN_VID" -i "$VOICE_FILE" -stream_loop -1 -i "$BGM_WAV" \
+                -filter_complex "[1:a]volume=1.18[vox];[2:a]volume=${BGM_VOL},afade=t=in:st=0:d=1.2,afade=t=out:st=${FADE_ST}:d=2.5[bg];[vox][bg]amix=inputs=2:duration=first:normalize=0:dropout_transition=2,alimiter=limit=0.95[a]" \
+                -map 0:v -map "[a]" "${VF_ARG[@]}" -c:v libx264 -crf 23 -preset medium -pix_fmt yuv420p -c:a aac -b:a 128k -shortest -movflags +faststart "$OUT_VID"
             elif [ "$BGM" = "true" ] && [ -f "$BGM_WAV" ] && [ -n "$HAS_SFX" ]; then
               ffmpeg -y -i "$IN_VID" -stream_loop -1 -i "$BGM_WAV" \
-                -filter_complex "[1:a]volume=${BGM_VOL},afade=t=in:st=0:d=1.2,afade=t=out:st=${FADE_ST}:d=2.0[bg];[0:a][bg]amix=inputs=2:duration=first:dropout_transition=2[a]" \
-                -map 0:v -map "[a]" "${VF_ARG[@]}" -c:v libx264 -crf 23 -preset medium -c:a aac -shortest -movflags +faststart "$OUT_VID"
-            elif [ "$BGM" = "true" ] && [ -f "$BGM_WAV" ]; then
-              ffmpeg -y -i "$IN_VID" -stream_loop -1 -i "$BGM_WAV" \
-                -filter_complex "[1:a]volume=${BGM_VOL},afade=t=in:st=0:d=1.2,afade=t=out:st=${FADE_ST}:d=2.0[a]" \
-                -map 0:v -map "[a]" "${VF_ARG[@]}" -c:v libx264 -crf 23 -preset medium -c:a aac -shortest -movflags +faststart "$OUT_VID"
+                -filter_complex "[1:a]volume=${BGM_VOL},afade=t=in:st=0:d=1.2,afade=t=out:st=${FADE_ST}:d=2.5[bg];[0:a][bg]amix=inputs=2:duration=first:dropout_transition=2[a]" \
+                -map 0:v -map "[a]" "${VF_ARG[@]}" -c:v libx264 -crf 23 -preset medium -pix_fmt yuv420p -c:a aac -b:a 128k -shortest -movflags +faststart "$OUT_VID"
             elif [ -f "$VOICE_FILE" ]; then
-              ffmpeg -y -i "$IN_VID" -i "$VOICE_FILE" -map 0:v -map 1:a "${VF_ARG[@]}" -c:v libx264 -crf 23 -preset medium -c:a aac -shortest -movflags +faststart "$OUT_VID"
+              ffmpeg -y -i "$IN_VID" -i "$VOICE_FILE" -map 0:v -map 1:a "${VF_ARG[@]}" -c:v libx264 -crf 23 -preset medium -pix_fmt yuv420p -c:a aac -b:a 128k -shortest -movflags +faststart "$OUT_VID"
             else
-              ffmpeg -y -i "$IN_VID" "${VF_ARG[@]}" -c:v libx264 -crf 23 -preset medium -c:a aac -movflags +faststart "$OUT_VID"
+              ffmpeg -y -i "$IN_VID" "${VF_ARG[@]}" -c:v libx264 -crf 23 -preset medium -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart "$OUT_VID"
             fi
           }
 
           if [ "$FMT" = "9x16" ] || [ "$FMT" = "both" ]; then
             TARGET_9X16="${SCENE:-ProbabilityActive9x16}"
             if [ "$QUAL" = "draft" ]; then
-              manim -ql -r 540,960 --fps 24 "${EP}/scenes_9x16.py" "$TARGET_9X16" -o reel_raw.mp4
+              manim -qm -r 720,1280 --fps 24 "${EP}/scenes_9x16.py" "$TARGET_9X16" -o reel_raw.mp4
             else
               manim -qh -r 1080,1920 --fps 30 "${EP}/scenes_9x16.py" "$TARGET_9X16" -o reel_raw.mp4
             fi

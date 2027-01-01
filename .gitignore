@@ -5,3 +5,4 @@ __pycache__/
 .venv/
 assets/sfx/*.wav
 assets/audio/*.wav
+episodes/*/voice_clips/

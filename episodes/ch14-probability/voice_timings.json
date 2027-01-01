@@ -1,0 +1,93 @@
+{
+  "total_duration": 63.15,
+  "lines": [
+    {
+      "id": "beat1_hook",
+      "start": 0.15,
+      "speaker": "vasista",
+      "text": "రెండు coins ఎగరేస్తే, హెడ్-హెడ్ కి, ఒక హెడ్ ఒక టైల్ కి ఒకే ఛాన్స్ ఆ? కాదు బాబా! ఒకటి double likely!",
+      "caption": "2 Coins: HH కి, 1H+1T కి ఒకే chance ఆ? కాదు! ఒకటి DOUBLE likely!",
+      "path": "/home/antigravity/vr-together-videos/episodes/ch14-probability/voice_clips/beat1_hook.mp3",
+      "duration": 9.696,
+      "actual_start": 0.15,
+      "actual_end": 9.846
+    },
+    {
+      "id": "beat2_trap",
+      "start": 7.15,
+      "speaker": "mahaveer",
+      "text": "సార్, మూడు results ఏ కదా — హెచ్ హెచ్, హెచ్ టి, టి టి! మరి one third ఎందుకు కాదు?",
+      "caption": "Mahaveer: 3 results ఏ కదా (HH, HT, TT) — 1/3 ఎందుకు కాదు?",
+      "path": "/home/antigravity/vr-together-videos/episodes/ch14-probability/voice_clips/beat2_trap.mp3",
+      "duration": 7.08,
+      "actual_start": 9.966,
+      "actual_end": 17.046
+    },
+    {
+      "id": "beat2_split",
+      "start": 11.4,
+      "speaker": "mythili",
+      "text": "ఆగు మహావీర్! HT, TH వేర్వేరు! మొత్తం నాలుగు సమాన దారులు!",
+      "caption": "Mythili: ఆగు! HT & TH వేర్వేరు — మొత్తం 4 సమాన దారులు!",
+      "path": "/home/antigravity/vr-together-videos/episodes/ch14-probability/voice_clips/beat2_split.mp3",
+      "duration": 6.192,
+      "actual_start": 17.166,
+      "actual_end": 23.358
+    },
+    {
+      "id": "beat3_dice",
+      "start": 15.2,
+      "speaker": "mythili",
+      "text": "రెండు పాచికలు అంటే 36. Sum eight కి diagonal లో five by thirty-six! Doublet అంటే one by six!",
+      "caption": "రెండు పాచికలు = 36! Sum = 8 → 5/36. Doublet → 6/36 = 1/6!",
+      "path": "/home/antigravity/vr-together-videos/episodes/ch14-probability/voice_clips/beat3_dice.mp3",
+      "duration": 8.616,
+      "actual_start": 23.478,
+      "actual_end": 32.094
+    },
+    {
+      "id": "beat4_pause",
+      "start": 24.15,
+      "speaker": "adi",
+      "text": "Pause and call it! 52 cards లో ఎన్ని face cards? Ace కూడా face card ఆ?",
+      "caption": "Pause & Call it! 52 Cards లో ఎన్ని Face Cards? Ace కూడానా?",
+      "path": "/home/antigravity/vr-together-videos/episodes/ch14-probability/voice_clips/beat4_pause.mp3",
+      "duration": 6.912,
+      "actual_start": 32.214,
+      "actual_end": 39.126
+    },
+    {
+      "id": "beat4_ans",
+      "start": 29.0,
+      "speaker": "adi",
+      "text": "12 మాత్రమే! Ace face card కాదు!",
+      "caption": "Answer: 12 మాత్రమే! (J, Q, K × 4). Ace Face Card కాదు!",
+      "path": "/home/antigravity/vr-together-videos/episodes/ch14-probability/voice_clips/beat4_ans.mp3",
+      "duration": 3.552,
+      "actual_start": 39.245999999999995,
+      "actual_end": 42.797999999999995
+    },
+    {
+      "id": "beat5_rule",
+      "start": 31.2,
+      "speaker": "rama",
+      "text": "P of E equals n of E by n of S! ఇది ఎప్పుడూ zero మరియు one మధ్యే. 1.2 impossible!",
+      "caption": "P(E) = n(E)/n(S). 0 నుండి 1 మధ్యే — 1.2 అంటే impossible!",
+      "path": "/home/antigravity/vr-together-videos/episodes/ch14-probability/voice_clips/beat5_rule.mp3",
+      "duration": 9.264,
+      "actual_start": 42.91799999999999,
+      "actual_end": 52.18199999999999
+    },
+    {
+      "id": "beat6_close",
+      "start": 36.15,
+      "speaker": "vasista",
+      "text": "P of win 0.35 అయితే P of not win ఎంత? Think, discover, and own it. We are together!",
+      "caption": "P(win)=0.35 → P(not win)=? Think, discover, and own it. We are together!",
+      "path": "/home/antigravity/vr-together-videos/episodes/ch14-probability/voice_clips/beat6_close.mp3",
+      "duration": 10.248,
+      "actual_start": 52.301999999999985,
+      "actual_end": 62.54999999999998
+    }
+  ]
+}
