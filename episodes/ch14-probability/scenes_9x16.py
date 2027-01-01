@@ -17,7 +17,6 @@ from manim import (
     FadeOut,
     Transform,
     Circumscribe,
-    Indicate,
     Flash,
     UP,
     DOWN,
@@ -26,89 +25,84 @@ from manim import (
     rate_functions,
 )
 from shared.theme import (
-    BG,
-    CARD2,
-    CYAN,
-    AMBER,
-    GREEN,
-    CORAL,
-    TEXT,
-    MUTED,
-    SAFE_9X16_MAX_W,
-    SAFE_9X16_SHIFT_X,
+    DAY_INK,
+    DAY_SUB,
+    DAY_EMERALD,
+    DAY_ROSE,
+    DAY_BLUE,
+    GLASS_CREAM,
+    GLASS_SKY,
+    GLASS_MINT,
+    GLASS_ROSE,
+    GLASS_AMBER,
     te_text,
     safe_fade_in,
-    card_box,
-    brand_pill,
+    glass_box,
+    make_scene_bg,
+    day_pill,
+    name_chip,
 )
-from shared.characters import build_character, speak_bounce, safe_sfx
+from shared.characters import safe_sfx
 
 config.frame_width = 9.0
 config.frame_height = 16.0
-config.background_color = BG
+config.background_color = "#111a14"
 
 EP_DIR = Path(__file__).resolve().parent
+SCENES_DIR = EP_DIR.parents[1] / "assets" / "scenes" / "ch14-probability"
 
 
-def load_timings() -> dict:
+def load_timings():
     p = EP_DIR / "voice_timings.json"
     if p.exists():
         data = json.loads(p.read_text(encoding="utf-8"))
         return {item["id"]: item for item in data["lines"]}, float(data["total_duration"])
-    return {}, 63.0
+    return {}, 63.15
 
 
-def make_die(val: int, color: str = GREEN, size: float = 0.95) -> VGroup:
+def make_die(val: int, border: str = "#065f46", pip: str = "#065f46", size: float = 0.72) -> VGroup:
     box = RoundedRectangle(
-        width=size, height=size, corner_radius=0.18,
-        fill_color="#0e1b31", fill_opacity=1,
-        stroke_color=color, stroke_width=4,
+        width=size, height=size, corner_radius=0.14,
+        fill_color="#fffdf5", fill_opacity=0.92,
+        stroke_color=border, stroke_width=3.2,
     )
     pips_map = {
         1: [(0, 0)],
-        2: [(-0.26, 0.26), (0.26, -0.26)],
-        3: [(-0.26, 0.26), (0, 0), (0.26, -0.26)],
-        4: [(-0.26, 0.26), (0.26, 0.26), (-0.26, -0.26), (0.26, -0.26)],
-        5: [(-0.26, 0.26), (0.26, 0.26), (0, 0), (-0.26, -0.26), (0.26, -0.26)],
-        6: [(-0.26, 0.28), (0.26, 0.28), (-0.26, 0), (0.26, 0), (-0.26, -0.28), (0.26, -0.28)],
+        2: [(-0.25, 0.25), (0.25, -0.25)],
+        3: [(-0.25, 0.25), (0, 0), (0.25, -0.25)],
+        4: [(-0.25, 0.25), (0.25, 0.25), (-0.25, -0.25), (0.25, -0.25)],
+        5: [(-0.25, 0.25), (0.25, 0.25), (0, 0), (-0.25, -0.25), (0.25, -0.25)],
+        6: [(-0.25, 0.28), (0.25, 0.28), (-0.25, 0), (0.25, 0), (-0.25, -0.28), (0.25, -0.28)],
     }
-    dots = VGroup(*[Dot(point=[x * size, y * size, 0], radius=0.08 * size, color=color) for x, y in pips_map[val]])
+    dots = VGroup(*[Dot(point=[x * size, y * size, 0], radius=0.075 * size, color=pip) for x, y in pips_map[val]])
     return VGroup(box, dots)
 
 
-def speaker_bubble(speaker_name: str, accent: str, te_line: str, en_line: str, sx) -> Group:
-    box = card_box(6.6, 1.85, stroke_color=accent, fill=CARD2, stroke_width=3.2).move_to(DOWN * 2.15 + sx)
-    who = te_text(speaker_name.upper(), size=19, color=accent, weight="BOLD").move_to(box.get_top() + DOWN * 0.28)
-    te = te_text(te_line, size=23, color=TEXT, weight="BOLD", max_width=6.05).move_to(box.get_center() + DOWN * 0.04)
-    en = te_text(en_line, size=18, color=MUTED, max_width=6.05).move_to(box.get_bottom() + UP * 0.26)
-    return Group(box, who, te, en)
-
-
-def cast_strip(active: str, sx) -> Group:
-    order = [("vasista", CYAN), ("rama", "#60a5fa"), ("adi", GREEN), ("mythili", "#f472b6"), ("mahaveer", AMBER)]
-    items = []
-    for key, col in order:
-        is_act = (key == active)
-        r = 0.44 if is_act else 0.34
-        ch = build_character(key, mood="happy", radius=r)
-        if not is_act:
-            ch.set_opacity(0.45)
-        items.append(ch)
-    grp = Group(*items).arrange(RIGHT, buff=0.28).move_to(DOWN * 3.85 + sx)
-    return grp
+def frosted_dialogue(speaker: str, chip_col: str, te_line: str, en_line: str, fill: str = GLASS_CREAM, y_pos: float = -5.25) -> Group:
+    box = glass_box(7.95, 2.25, fill=fill, fill_alpha=0.70, border="#ffffff", border_alpha=0.92).move_to(UP * y_pos)
+    chip = name_chip(speaker, color=chip_col).move_to(box.get_top() + LEFT * 2.35)
+    te = te_text(te_line, size=25, color=DAY_INK, weight="BOLD", max_width=7.3).move_to(box.get_center() + UP * 0.17)
+    en = te_text(en_line, size=19, color=DAY_EMERALD, weight="BOLD", max_width=7.3).move_to(box.get_bottom() + UP * 0.36)
+    return Group(box, chip, te, en)
 
 
 class ProbabilityActive9x16(Scene):
-    """Exact voice-synced Active 2.0 vertical reel starring the real V R TOGETHER cast."""
+    """Locked-world golden-hour banyan cricket park edition (63.15s voice-synced)."""
 
     def wait_until(self, target_sec: float):
         rem = target_sec - self.time
         if rem > 0.02:
             self.wait(rem)
 
+    def push_in_until(self, bg_mob, target_sec: float, scale_factor: float = 1.04):
+        rem = target_sec - self.time
+        if rem > 0.15:
+            self.play(bg_mob.animate.scale(scale_factor), run_time=rem, rate_func=rate_functions.linear)
+        elif rem > 0.02:
+            self.wait(rem)
+
     def construct(self):
         lines, total_dur = load_timings()
-        sx = RIGHT * SAFE_9X16_SHIFT_X
 
         def t_start(key: str, fallback: float) -> float:
             return float(lines[key]["actual_start"]) if key in lines else fallback
@@ -116,112 +110,109 @@ class ProbabilityActive9x16(Scene):
         def t_end(key: str, fallback: float) -> float:
             return float(lines[key]["actual_end"]) if key in lines else fallback
 
-        # Persistent subtle top brand pill (inside 9:16 safe zone)
-        pill = brand_pill("V R TOGETHER • CH 14 PROBABILITY", max_width=5.8).move_to(UP * 5.35 + sx)
-        self.add(pill)
+        pill = day_pill("V R TOGETHER • CH 14 PROBABILITY").move_to(UP * 6.55)
 
-        # ==========================================================
-        # BEAT 1: FRAME-0 COIN PARADOX (Vasista Sir)
-        # ==========================================================
-        head = te_text(
-            "2 Coins: HH vs 1H+1T\nసేమ్ chance ఆ? కాదు!",
-            size=34, color=AMBER, weight="BOLD", max_width=SAFE_9X16_MAX_W,
-        ).move_to(UP * 3.9 + sx)
-        c1 = VGroup(
-            Circle(radius=0.72, fill_color="#f59e0b", fill_opacity=1, stroke_color="#fef3c7", stroke_width=4),
-            te_text("H", size=44, color=BG, weight="BOLD"),
-        ).move_to(LEFT * 1.15 + UP * 1.9 + sx)
-        c2 = VGroup(
-            Circle(radius=0.72, fill_color="#0284c7", fill_opacity=1, stroke_color="#e0f2fe", stroke_width=4),
-            te_text("T", size=44, color=BG, weight="BOLD"),
-        ).move_to(RIGHT * 1.15 + UP * 1.9 + sx)
-        b_hh = VGroup(
-            card_box(3.0, 1.45, CORAL),
-            te_text("HH = 1/4\n(25%)", size=27, color=CORAL, weight="BOLD"),
-        ).move_to(LEFT * 1.65 + UP * 0.05 + sx)
-        b_ht = VGroup(
-            card_box(3.0, 1.45, GREEN),
-            te_text("1H+1T = 2/4\n(50%!)", size=27, color=GREEN, weight="BOLD"),
-        ).move_to(RIGHT * 1.65 + UP * 0.05 + sx)
-
-        bub1 = speaker_bubble(
-            "Vasista Sir", CYAN,
-            "2 Coins: HH కి, 1H+1T కి ఒకే chance ఆ?",
-            "No! One result is TWICE as likely!", sx,
+        # ====================================================================
+        # BEAT 1A (0.0 -> 4.8s): VASISTA CENTER — HOOK QUESTION
+        # ====================================================================
+        bg1 = make_scene_bg(SCENES_DIR / "vasista_center.jpg")
+        d1_box = frosted_dialogue(
+            "Vasista Sir", "#0f2b4c",
+            "క్రికెట్ టాస్ లో 2 Coins ఎగరేస్తే —\nHH కి, 1H+1T కి ఒకే chance ఆ?",
+            "Same chance? NO — watch carefully!",
+            fill=GLASS_CREAM, y_pos=-4.9,
         )
-        cast1 = cast_strip("vasista", sx)
-
-        self.add(head, c1, c2, b_hh, b_ht, bub1, cast1)
+        self.add(bg1, pill, d1_box)
         safe_sfx(self, "assets/sfx/coin.wav")
-        self.play(
-            c1.animate.shift(UP * 0.65).rotate(3.14),
-            c2.animate.shift(UP * 0.65).rotate(-3.14),
-            rate_func=rate_functions.there_and_back, run_time=0.95,
-        )
-        self.play(Indicate(b_ht, color=GREEN, scale_factor=1.12), Flash(b_ht.get_center(), color=GREEN), run_time=0.85)
-        speak_bounce(self, cast1[0], run_time=0.5)
-        self.wait(1.0)
-        self.play(
-            c1.animate.shift(UP * 0.5).rotate(-3.14),
-            c2.animate.shift(UP * 0.5).rotate(3.14),
-            rate_func=rate_functions.there_and_back, run_time=0.9,
-        )
-        self.wait_until(t_end("beat1_hook", 9.85))
+        self.push_in_until(bg1, 4.5, 1.045)
 
-        # ==========================================================
-        # BEAT 2A: MAHAVEER FALLS FOR 1/3 TRAP
-        # ==========================================================
-        self.play(FadeOut(Group(head, c1, c2, b_hh, b_ht, bub1, cast1)), run_time=0.35)
-        m_bust = build_character("mahaveer", radius=0.90, variant="bust").move_to(UP * 2.85 + sx)
-        trap_row = VGroup(*[
-            VGroup(card_box(1.78, 1.25, CORAL if t == "HT" else CYAN), te_text(t, size=31, color=CORAL if t == "HT" else TEXT, weight="BOLD"))
-            for t in ["HH", "HT", "TT"]
-        ]).arrange(RIGHT, buff=0.28).move_to(UP * 0.45 + sx)
-        trap_tag = te_text("3 results → 1/3 కదా సార్?!", size=27, color=CORAL, weight="BOLD", max_width=6.0).move_to(DOWN * 0.62 + sx)
-        bub2a = speaker_bubble(
-            "Mahaveer", AMBER,
-            "HH, HT, TT — 1/3 ఎందుకు కాదు సార్?",
-            "Classic trap! Are all 3 equally likely?", sx,
+        # ====================================================================
+        # BEAT 1B (4.8 -> 9.85s): VASISTA LEFT EXPLAINING — 2 COINS CARD
+        # ====================================================================
+        bg1b = make_scene_bg(SCENES_DIR / "vasista_explain_left.jpg")
+        sky1 = glass_box(5.95, 2.95, fill=GLASS_SKY, fill_alpha=0.70).move_to(UP * 3.55 + RIGHT * 1.05)
+        s1_h = te_text("2 Coins → 4 సమాన దారులు", size=24, color="#0f2b4c", weight="BOLD", max_width=5.45).move_to(sky1.get_top() + DOWN * 0.48)
+        c_h = VGroup(Circle(radius=0.44, fill_color="#f59e0b", fill_opacity=0.96, stroke_color="#fff7db", stroke_width=3), te_text("H", size=28, color="#102033", weight="BOLD"))
+        c_t = VGroup(Circle(radius=0.44, fill_color="#0284c7", fill_opacity=0.96, stroke_color="#e0f2fe", stroke_width=3), te_text("T", size=28, color="#ffffff", weight="BOLD"))
+        coins = VGroup(c_h, te_text("+", size=28, color=DAY_INK, weight="BOLD"), c_t).arrange(RIGHT, buff=0.25).move_to(sky1.get_center() + UP * 0.08)
+        s1_hh = te_text("HH = 1/4 (25%)", size=23, color=DAY_ROSE, weight="BOLD").move_to(sky1.get_bottom() + UP * 0.82)
+        s1_ht = te_text("1H + 1T = 2/4 (50%!)", size=24, color=DAY_EMERALD, weight="BOLD").move_to(sky1.get_bottom() + UP * 0.36)
+        d1b = frosted_dialogue(
+            "Vasista Sir", "#0f2b4c",
+            "కాదు బాబా! ఒక దానికి DOUBLE chance!",
+            "1 Head & 1 Tail happens TWICE as often!",
+            fill=GLASS_MINT, y_pos=-5.35,
         )
-        cast2a = cast_strip("mahaveer", sx)
+        self.play(FadeOut(d1_box), safe_fade_in(bg1b, shift_dir=RIGHT * 0.0, run_time=0.4), run_time=0.4)
+        self.add(pill)
+        self.play(safe_fade_in(Group(sky1, s1_h, coins, s1_hh, s1_ht), shift_dir=LEFT * 0.25, run_time=0.45), safe_fade_in(d1b, run_time=0.4))
+        self.play(c_h.animate.shift(UP * 0.32), c_t.animate.shift(UP * 0.32), rate_func=rate_functions.there_and_back, run_time=0.65)
+        self.play(Circumscribe(s1_ht, color=DAY_EMERALD, buff=0.07), Flash(s1_ht.get_center(), color="#34d399"), run_time=0.8)
+        self.push_in_until(bg1b, t_end("beat1_hook", 9.85), 1.035)
+
+        # ====================================================================
+        # BEAT 2A (9.97 -> 17.05s): MAHAVEER LEFT — 1/3 TRAP
+        # ====================================================================
+        bg2a = make_scene_bg(SCENES_DIR / "mahaveer_left.jpg")
+        trap_card = glass_box(6.1, 2.75, fill=GLASS_AMBER, fill_alpha=0.70).move_to(UP * 3.55 + RIGHT * 0.95)
+        t_head = te_text("Mahaveer's Guess: 3 Results?", size=23, color="#92400e", weight="BOLD", max_width=5.6).move_to(trap_card.get_top() + DOWN * 0.48)
+        t_row = VGroup(*[
+            VGroup(
+                glass_box(1.55, 1.05, fill=GLASS_ROSE if x == "HT" else "#ffffff", fill_alpha=0.88, border=DAY_ROSE if x == "HT" else "#94a3b8", stroke_width=2.6, corner_radius=0.2),
+                te_text(x, size=29, color=DAY_ROSE if x == "HT" else DAY_INK, weight="BOLD"),
+            )
+            for x in ["HH", "HT", "TT"]
+        ]).arrange(RIGHT, buff=0.25).move_to(trap_card.get_center() + DOWN * 0.05)
+        t_q = te_text("మరి 1/3 ఎందుకు కాదు సార్?!", size=24, color=DAY_ROSE, weight="BOLD", max_width=5.5).move_to(trap_card.get_bottom() + UP * 0.42)
+        d2a = frosted_dialogue(
+            "Mahaveer", "#92400e",
+            "సార్! 3 results ఏ కదా — HH, HT, TT!",
+            "Great question — almost everyone falls for this!",
+            fill=GLASS_AMBER, y_pos=-5.35,
+        )
 
         safe_sfx(self, "assets/sfx/boing.wav")
-        self.play(safe_fade_in(m_bust, run_time=0.4), safe_fade_in(trap_row, run_time=0.4), safe_fade_in(trap_tag, run_time=0.4), safe_fade_in(Group(bub2a, cast2a), run_time=0.35))
-        self.play(trap_row[1].animate.shift(RIGHT * 0.16), rate_func=rate_functions.wiggle, run_time=0.65)
-        self.wait_until(t_end("beat2_trap", 17.05))
+        self.remove(bg1b, sky1, s1_h, coins, s1_hh, s1_ht, d1b, pill)
+        self.add(bg2a, pill)
+        self.play(safe_fade_in(Group(trap_card, t_head, t_row, t_q), shift_dir=LEFT * 0.2, run_time=0.45), safe_fade_in(d2a, run_time=0.4))
+        self.play(t_row[1].animate.shift(RIGHT * 0.14), rate_func=rate_functions.wiggle, run_time=0.65)
+        self.push_in_until(bg2a, t_end("beat2_trap", 17.05), 1.038)
 
-        # ==========================================================
-        # BEAT 2B: MYTHILI SPLITS HT & TH
-        # ==========================================================
-        self.play(FadeOut(Group(m_bust, trap_row, trap_tag, bub2a, cast2a)), run_time=0.32)
-        my_bust = build_character("mythili", radius=0.90, variant="bust").move_to(UP * 2.95 + sx)
-        split_tiles = VGroup(*[
+        # ====================================================================
+        # BEAT 2B (17.17 -> 23.36s): TWO-CHARACTER DEBATE (MAHAVEER + MYTHILI)
+        # ====================================================================
+        bg2b = make_scene_bg(SCENES_DIR / "debate_pair.jpg")
+        sp_box = glass_box(7.75, 2.95, fill=GLASS_MINT, fill_alpha=0.72).move_to(UP * 3.75)
+        sp_h = te_text("HT & TH వేర్వేరు! మొత్తం 4 సమాన దారులు!", size=25, color="#065f46", weight="BOLD", max_width=7.1).move_to(sp_box.get_top() + DOWN * 0.5)
+        sp_tiles = VGroup(*[
             VGroup(
-                card_box(1.42, 1.35, GREEN if t in ("HT", "TH") else CYAN),
-                te_text(f"{t}\n25%", size=25, color=GREEN if t in ("HT", "TH") else TEXT, weight="BOLD"),
+                glass_box(1.55, 1.35, fill="#d1fae5" if x in ("HT", "TH") else "#ffffff", fill_alpha=0.92, border=DAY_EMERALD if x in ("HT", "TH") else "#94a3b8", stroke_width=2.8, corner_radius=0.2),
+                te_text(f"{x}\n25%", size=25, color=DAY_EMERALD if x in ("HT", "TH") else DAY_INK, weight="BOLD"),
             )
-            for t in ["HH", "HT", "TH", "TT"]
-        ]).arrange(RIGHT, buff=0.18).move_to(UP * 0.42 + sx)
-        split_tag = te_text("HT & TH వేర్వేరు! మొత్తం 4 సమాన దారులు!", size=24, color=GREEN, weight="BOLD", max_width=6.3).move_to(DOWN * 0.68 + sx)
-        bub2b = speaker_bubble(
-            "Mythili", "#f472b6",
-            "ఆగు Mahaveer! HT & TH వేర్వేరు!",
-            "4 equally likely ways → 1H+1T = 2/4 = 50%!", sx,
+            for x in ["HH", "HT", "TH", "TT"]
+        ]).arrange(RIGHT, buff=0.22).move_to(sp_box.get_center() + DOWN * 0.22)
+        d2b = frosted_dialogue(
+            "Mythili", "#9d174d",
+            "ఆగు Mahaveer! Coin 1 & Coin 2 వేర్వేరు!",
+            "HT + TH = 2 of 4 equal ways = 50%!",
+            fill=GLASS_ROSE, y_pos=-5.45,
         )
-        cast2b = cast_strip("mythili", sx)
 
         safe_sfx(self, "assets/sfx/ding.wav")
-        self.play(safe_fade_in(my_bust, run_time=0.4), safe_fade_in(split_tiles, run_time=0.45), safe_fade_in(split_tag, run_time=0.35), safe_fade_in(Group(bub2b, cast2b), run_time=0.35))
-        self.play(Circumscribe(split_tiles[1:3], color=GREEN, buff=0.1), run_time=0.9)
-        self.wait_until(t_end("beat2_split", 23.36))
+        self.remove(bg2a, pill, trap_card, t_head, t_row, t_q, d2a)
+        self.add(bg2b, pill)
+        self.play(safe_fade_in(Group(sp_box, sp_h, sp_tiles), shift_dir=UP * 0.2, run_time=0.45), safe_fade_in(d2b, run_time=0.4))
+        self.play(Circumscribe(sp_tiles[1:3], color=DAY_EMERALD, buff=0.08), run_time=0.95)
+        self.push_in_until(bg2b, t_end("beat2_split", 23.36), 1.035)
 
-        # ==========================================================
-        # BEAT 3: 8-MARK DICE ARENA (6x6 GLOWING HEATMAP)
-        # ==========================================================
-        self.play(FadeOut(Group(my_bust, split_tiles, split_tag, bub2b, cast2b)), run_time=0.32)
-        d1 = make_die(3, GREEN, 0.85).move_to(LEFT * 0.72 + UP * 4.2 + sx)
-        d2 = make_die(5, AMBER, 0.85).move_to(RIGHT * 0.72 + UP * 4.2 + sx)
-        d_head = te_text("2 Dice → n(S) = 6 × 6 = 36", size=28, color=CYAN, weight="BOLD", max_width=SAFE_9X16_MAX_W).move_to(UP * 3.35 + sx)
+        # ====================================================================
+        # BEAT 3 (23.48 -> 32.09s): MYTHILI RIGHT — 8-MARK 6x6 DICE ARENA
+        # ====================================================================
+        bg3 = make_scene_bg(SCENES_DIR / "mythili_right.jpg")
+        dice_card = glass_box(5.35, 6.05, fill=GLASS_SKY, fill_alpha=0.72).move_to(UP * 3.05 + LEFT * 1.35)
+        d1 = make_die(3, DAY_EMERALD, DAY_EMERALD, 0.68).move_to(dice_card.get_top() + DOWN * 0.58 + LEFT * 0.62)
+        d2 = make_die(5, "#b45309", "#b45309", 0.68).move_to(dice_card.get_top() + DOWN * 0.58 + RIGHT * 0.62)
+        d_title = te_text("2 Dice → n(S) = 36", size=23, color="#0f2b4c", weight="BOLD", max_width=4.8).move_to(dice_card.get_top() + DOWN * 1.24)
 
         grid = VGroup()
         sum8, dbl = VGroup(), VGroup()
@@ -230,14 +221,14 @@ class ProbabilityActive9x16(Scene):
                 is_s8 = (r + c == 8)
                 is_db = (r == c)
                 sq = Square(
-                    side_length=0.64,
-                    fill_color=GREEN if is_s8 else (AMBER if is_db else "#0e1b31"),
-                    fill_opacity=0.88 if is_s8 else (0.28 if is_db else 0.95),
-                    stroke_color=GREEN if is_s8 else (AMBER if is_db else "#1e3a5f"),
-                    stroke_width=2,
+                    side_length=0.58,
+                    fill_color="#059669" if is_s8 else ("#fef3c7" if is_db else "#ffffff"),
+                    fill_opacity=0.94 if is_s8 else (0.90 if is_db else 0.72),
+                    stroke_color="#065f46" if is_s8 else ("#b45309" if is_db else "#94a3b8"),
+                    stroke_width=2.0,
                 )
-                sq.move_to(RIGHT * ((c - 3.5) * 0.70) + UP * ((3.5 - r) * 0.70 + 1.05) + sx)
-                lbl = te_text(f"{r},{c}", size=13, color=BG if is_s8 else TEXT, weight="BOLD" if is_s8 else "NORMAL").move_to(sq)
+                sq.move_to(dice_card.get_center() + DOWN * 0.54 + RIGHT * ((c - 3.5) * 0.64) + UP * ((3.5 - r) * 0.64))
+                lbl = te_text(f"{r},{c}", size=13, color="#ffffff" if is_s8 else DAY_INK, weight="BOLD" if (is_s8 or is_db) else "NORMAL").move_to(sq)
                 cell = VGroup(sq, lbl)
                 grid.add(cell)
                 if is_s8:
@@ -245,101 +236,110 @@ class ProbabilityActive9x16(Scene):
                 if is_db:
                     dbl.add(cell)
 
-        bub3 = speaker_bubble(
-            "Mythili", "#f472b6",
-            "Sum = 8 → 5/36  |  Doublet → 6/36 = 1/6",
-            "Spot the glowing diagonal — zero rote!", sx,
+        d_leg = te_text("Sum 8: 5/36  |  Doublet: 1/6", size=20, color=DAY_EMERALD, weight="BOLD", max_width=4.85).move_to(dice_card.get_bottom() + UP * 0.34)
+        d3 = frosted_dialogue(
+            "Mythili", "#9d174d",
+            "Sum = 8 → 5/36 • Doublet → 6/36 = 1/6!",
+            "Spot the diagonal pattern — zero rote!",
+            fill=GLASS_ROSE, y_pos=-5.4,
         )
-        cast3 = cast_strip("mythili", sx)
 
         safe_sfx(self, "assets/sfx/pop.wav")
-        self.play(safe_fade_in(d1, run_time=0.35), safe_fade_in(d2, run_time=0.35), safe_fade_in(d_head, run_time=0.35), safe_fade_in(Group(bub3, cast3), run_time=0.3))
+        self.remove(bg2b, pill, sp_box, sp_h, sp_tiles, d2b)
+        self.add(bg3, pill)
+        self.play(safe_fade_in(Group(dice_card, d1, d2, d_title, d_leg), run_time=0.45), safe_fade_in(d3, run_time=0.4))
         self.play(safe_fade_in(grid, run_time=0.75))
-        self.play(Circumscribe(sum8, color=AMBER, buff=0.05), run_time=1.0)
-        self.play(Circumscribe(dbl, color=CYAN, buff=0.05), run_time=0.9)
-        self.wait_until(t_end("beat3_dice", 32.09))
+        self.play(Circumscribe(sum8, color=DAY_EMERALD, buff=0.05), run_time=0.95)
+        self.play(Circumscribe(dbl, color="#b45309", buff=0.05), run_time=0.85)
+        self.push_in_until(bg3, t_end("beat3_dice", 32.09), 1.035)
 
-        # ==========================================================
-        # BEAT 4: ACTIVE-RECALL PAUSE (FACE CARDS TRAP - Adi)
-        # ==========================================================
-        self.play(FadeOut(Group(d1, d2, d_head, grid, bub3, cast3)), run_time=0.32)
-        q_txt = te_text(
-            "PAUSE & CALL IT!\n52 Cards లో ఎన్ని Face Cards?",
-            size=31, color=AMBER, weight="BOLD", max_width=SAFE_9X16_MAX_W,
-        ).move_to(UP * 3.85 + sx)
+        # ====================================================================
+        # BEAT 4 (32.21 -> 42.80s): ADI LEFT — 52 CARDS ACTIVE-RECALL PAUSE
+        # ====================================================================
+        bg4 = make_scene_bg(SCENES_DIR / "adi_left.jpg")
+        q_card = glass_box(6.2, 3.85, fill=GLASS_MINT, fill_alpha=0.72).move_to(UP * 3.85 + RIGHT * 0.75)
+        q_head = te_text("PAUSE & CALL IT!\n52 Cards లో ఎన్ని Face Cards?", size=25, color="#065f46", weight="BOLD", max_width=5.6).move_to(q_card.get_top() + DOWN * 0.68)
         cards = VGroup(*[
             VGroup(
-                card_box(1.30, 1.72, GREEN if ch != "A♣" else CORAL),
-                te_text(ch, size=31, color=GREEN if ch != "A♣" else CORAL, weight="BOLD"),
+                glass_box(1.12, 1.42, fill="#ffffff", fill_alpha=0.95, border=DAY_EMERALD if ch != "A♣" else DAY_ROSE, stroke_width=2.8, corner_radius=0.18),
+                te_text(ch, size=27, color=DAY_INK if ch in ("J♠", "A♣") else DAY_ROSE, weight="BOLD"),
             )
             for ch in ["J♠", "Q♥", "K♦", "A♣"]
-        ]).arrange(RIGHT, buff=0.22).move_to(UP * 1.85 + sx)
-        ring = Circle(radius=0.55, stroke_color=AMBER, stroke_width=6).move_to(UP * 0.1 + sx)
-        tnum = te_text("5", size=38, color=AMBER, weight="BOLD").move_to(ring)
-        bub4 = speaker_bubble(
-            "Adi", GREEN,
+        ]).arrange(RIGHT, buff=0.18).move_to(q_card.get_center() + DOWN * 0.08)
+        ring = Circle(radius=0.45, fill_color="#fef3c7", fill_opacity=0.92, stroke_color="#b45309", stroke_width=5).move_to(q_card.get_bottom() + UP * 0.62)
+        tnum = te_text("5", size=32, color="#92400e", weight="BOLD").move_to(ring)
+        d4 = frosted_dialogue(
+            "Adi", "#065f46",
             "Ace కూడా Face Card ఆ? 4? 12? 16?",
-            "Lock your answer before the timer ends!", sx,
+            "Pick your answer before the timer hits 0!",
+            fill=GLASS_MINT, y_pos=-5.4,
         )
-        cast4 = cast_strip("adi", sx)
 
-        self.play(safe_fade_in(q_txt, run_time=0.35), safe_fade_in(cards, run_time=0.4), safe_fade_in(VGroup(ring, tnum), run_time=0.3), safe_fade_in(Group(bub4, cast4), run_time=0.3))
+        self.remove(bg3, pill, dice_card, d1, d2, d_title, grid, d_leg, d3)
+        self.add(bg4, pill)
+        self.play(safe_fade_in(Group(q_card, q_head, cards, ring, tnum), shift_dir=LEFT * 0.2, run_time=0.45), safe_fade_in(d4, run_time=0.4))
         for n in ["4", "3", "2", "1"]:
             safe_sfx(self, "assets/sfx/tick.wav")
             self.wait(0.85)
-            self.play(Transform(tnum, te_text(n, size=38, color=AMBER, weight="BOLD").move_to(ring)), run_time=0.15)
+            self.play(Transform(tnum, te_text(n, size=32, color="#92400e", weight="BOLD").move_to(ring)), run_time=0.15)
         self.wait_until(t_start("beat4_ans", 39.25))
 
-        ans = VGroup(
-            card_box(6.1, 1.15, GREEN),
-            te_text("✅ 12 మాత్రమే! (J, Q, K × 4) • Ace NO!", size=24, color=GREEN, weight="BOLD", max_width=5.7),
-        ).move_to(UP * 0.1 + sx)
+        ans_badge = VGroup(
+            glass_box(5.55, 0.86, fill="#d1fae5", fill_alpha=0.96, border=DAY_EMERALD, stroke_width=2.8, corner_radius=0.22),
+            te_text("✓ 12 మాత్రమే! (J,Q,K × 4) • Ace NO!", size=21, color=DAY_EMERALD, weight="BOLD", max_width=5.15),
+        ).move_to(q_card.get_bottom() + UP * 0.60)
         safe_sfx(self, "assets/sfx/ding.wav")
-        self.play(FadeOut(VGroup(ring, tnum)), safe_fade_in(ans, run_time=0.35), Circumscribe(cards[3], color=CORAL, buff=0.06))
-        self.wait_until(t_end("beat4_ans", 42.80))
+        self.play(FadeOut(VGroup(ring, tnum)), safe_fade_in(ans_badge, run_time=0.35), Circumscribe(cards[3], color=DAY_ROSE, buff=0.07))
+        self.push_in_until(bg4, t_end("beat4_ans", 42.80), 1.032)
 
-        # ==========================================================
-        # BEAT 5: GOLDEN FORMULA & 1.2 TRAP (Rama)
-        # ==========================================================
-        self.play(FadeOut(Group(q_txt, cards, ans, bub4, cast4)), run_time=0.32)
-        r_bust = build_character("rama", radius=0.84, variant="bust").move_to(UP * 3.3 + sx)
-        rule = VGroup(card_box(5.9, 1.2, CYAN), te_text("P(E) = n(E) / n(S)", size=34, color=TEXT, weight="BOLD")).move_to(UP * 1.18 + sx)
-        bar = Line(LEFT * 2.5 + UP * 0.15 + sx, RIGHT * 2.5 + UP * 0.15 + sx, color=GREEN, stroke_width=10)
-        b_lbl = te_text("0  ──────  0.5  ──────  1", size=23, color=AMBER, weight="BOLD", max_width=6.0).next_to(bar, DOWN, buff=0.16)
-        bad = te_text("1.2 ❌ IMPOSSIBLE!", size=28, color=CORAL, weight="BOLD").move_to(DOWN * 0.65 + sx)
-        bub5 = speaker_bubble(
-            "Rama", "#60a5fa",
+        # ====================================================================
+        # BEAT 5 (42.92 -> 52.18s): RAMA RIGHT — GOLDEN FORMULA & 1.2 TRAP
+        # ====================================================================
+        bg5 = make_scene_bg(SCENES_DIR / "rama_right.jpg")
+        r_card = glass_box(6.15, 3.70, fill=GLASS_SKY, fill_alpha=0.72).move_to(UP * 3.85 + LEFT * 0.75)
+        r_eq = te_text("P(E) = n(E) / n(S)", size=34, color=DAY_BLUE, weight="BOLD", max_width=5.5).move_to(r_card.get_top() + DOWN * 0.72)
+        bar = Line(r_card.get_center() + LEFT * 2.2 + DOWN * 0.02, r_card.get_center() + RIGHT * 2.2 + DOWN * 0.02, color=DAY_EMERALD, stroke_width=10)
+        b_lbl = te_text("0  ──────  0.5  ──────  1", size=22, color=DAY_INK, weight="BOLD", max_width=5.2).next_to(bar, DOWN, buff=0.20)
+        bad = VGroup(
+            glass_box(4.85, 0.84, fill="#ffe4e6", fill_alpha=0.96, border=DAY_ROSE, stroke_width=2.6, corner_radius=0.22),
+            te_text("✗  1.2  NOT POSSIBLE!", size=23, color=DAY_ROSE, weight="BOLD"),
+        ).move_to(r_card.get_bottom() + UP * 0.62)
+        d5 = frosted_dialogue(
+            "Rama", "#1e40af",
             "Probability ఎప్పుడూ 0 నుండి 1 మధ్యే!",
-            "Sanity check: 1.2 or −0.3 can never exist!", sx,
+            "Sanity check: 1.2 or −0.3 can never exist!",
+            fill=GLASS_SKY, y_pos=-5.4,
         )
-        cast5 = cast_strip("rama", sx)
 
         safe_sfx(self, "assets/sfx/pop.wav")
-        self.play(safe_fade_in(r_bust, run_time=0.35), safe_fade_in(rule, run_time=0.4), safe_fade_in(VGroup(bar, b_lbl), run_time=0.4), safe_fade_in(Group(bub5, cast5), run_time=0.35))
-        self.wait(1.5)
+        self.remove(bg4, pill, q_card, q_head, cards, ans_badge, d4)
+        self.add(bg5, pill)
+        self.play(safe_fade_in(Group(r_card, r_eq, bar, b_lbl), shift_dir=RIGHT * 0.2, run_time=0.45), safe_fade_in(d5, run_time=0.4))
+        self.wait(1.6)
         safe_sfx(self, "assets/sfx/boing.wav")
         self.play(safe_fade_in(bad, run_time=0.35))
-        self.play(bad.animate.shift(RIGHT * 0.16), rate_func=rate_functions.wiggle, run_time=0.6)
-        self.wait_until(t_end("beat5_rule", 52.18))
+        self.play(bad.animate.shift(RIGHT * 0.14), rate_func=rate_functions.wiggle, run_time=0.6)
+        self.push_in_until(bg5, t_end("beat5_rule", 52.18), 1.036)
 
-        # ==========================================================
-        # BEAT 6: VALUES CLOSING & INTERACTIVE LAB BRIDGE (Vasista Sir)
-        # ==========================================================
-        self.play(FadeOut(Group(r_bust, rule, bar, b_lbl, bad, bub5, cast5)), run_time=0.32)
-        v_bust = build_character("vasista", radius=0.86, variant="bust").move_to(UP * 3.35 + sx)
-        chal = VGroup(
-            card_box(6.3, 1.32, AMBER),
-            te_text("Comment Challenge:\nP(win) = 0.35  →  P(not win) = ?", size=25, color=AMBER, weight="BOLD", max_width=5.8),
-        ).move_to(UP * 1.15 + sx)
-        close = te_text("Think, discover, and own it.\nWe are together.", size=27, color=GREEN, weight="BOLD", max_width=6.2).move_to(DOWN * 0.32 + sx)
-        bub6 = speaker_bubble(
-            "Vasista Sir", CYAN,
-            "Comment your answer below! Free Lab Live!",
-            "vr-together-lessons/probability/", sx,
+        # ====================================================================
+        # BEAT 6 (52.30 -> 63.15s): ALL-5 GROUP FINALE!
+        # ====================================================================
+        bg6 = make_scene_bg(SCENES_DIR / "group_all5.jpg")
+        chal_card = glass_box(7.85, 2.25, fill=GLASS_CREAM, fill_alpha=0.72).move_to(UP * 4.55)
+        c_head = te_text("Comment Challenge!", size=22, color="#92400e", weight="BOLD").move_to(chal_card.get_top() + DOWN * 0.42)
+        c_q = te_text("P(win) = 0.35  →  P(not win) = ?", size=27, color=DAY_INK, weight="BOLD", max_width=7.1).move_to(chal_card.get_center() + DOWN * 0.02)
+        c_link = te_text("Try Free Phone Lab: vr-together-lessons/probability/", size=18, color=DAY_BLUE, weight="BOLD", max_width=7.2).move_to(chal_card.get_bottom() + UP * 0.36)
+
+        d6 = frosted_dialogue(
+            "V R TOGETHER", "#0f2b4c",
+            "Think, discover, and own it.",
+            "We are together.  •  @VRTOGETHER-VRSS",
+            fill=GLASS_MINT, y_pos=-5.45,
         )
-        cast6 = cast_strip("vasista", sx)
 
         safe_sfx(self, "assets/sfx/ding.wav")
-        self.play(safe_fade_in(v_bust, run_time=0.4), safe_fade_in(chal, run_time=0.4), safe_fade_in(close, run_time=0.4), safe_fade_in(Group(bub6, cast6), run_time=0.35))
-        self.play(Circumscribe(chal, color=AMBER, buff=0.06), run_time=0.8)
-        self.wait_until(total_dur)
+        self.remove(bg5, pill, r_card, r_eq, bar, b_lbl, bad, d5)
+        self.add(bg6, pill)
+        self.play(safe_fade_in(Group(chal_card, c_head, c_q, c_link), shift_dir=DOWN * 0.2, run_time=0.5), safe_fade_in(d6, run_time=0.45))
+        self.play(Circumscribe(c_q, color="#b45309", buff=0.08), run_time=0.9)
+        self.push_in_until(bg6, total_dur, 1.045)
