@@ -1,0 +1,23 @@
+1
+00:00:00,000 --> 00:00:07,000
+2 Coins ఎగరేస్తే — HH కి, 1 Head & 1 Tail కి ఒకే chance ఆ? కాదు! 1H+1T రెండు రెట్లు ఎక్కువ likely!
+
+2
+00:00:07,000 --> 00:00:15,000
+Veera: HH, HT, TT — 1/3 కదా సార్? Mythili: ఆగు! HT & TH వేర్వేరు — మొత్తం 4 సమాన దారులు!
+
+3
+00:00:15,000 --> 00:00:24,000
+రెండు పాచికలు = 36! Sum = 8 అంటే 5/36. Doublet = 6/36 = 1/6. Diagonal pattern చూడండి!
+
+4
+00:00:24,000 --> 00:00:31,000
+Pause & Call it! 52 Cards లో ఎన్ని Face Cards? Answer: 12 మాత్రమే! Ace Face Card కాదు!
+
+5
+00:00:31,000 --> 00:00:36,000
+P(E) = n(E) / n(S). Probability ఎప్పుడూ 0 మరియు 1 మధ్యే — 1.2 అంటే impossible!
+
+6
+00:00:36,000 --> 00:00:42,000
+Comment: P(win)=0.35 అయితే P(not win)=? Think, discover, and own it. We are together!

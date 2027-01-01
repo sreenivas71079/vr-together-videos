@@ -1,0 +1,6 @@
+media/
+dist/
+__pycache__/
+*.py[cod]
+.venv/
+assets/sfx/*.wav

@@ -1,0 +1,118 @@
+name: Render V R TOGETHER Episode
+
+on:
+  workflow_dispatch:
+    inputs:
+      episode_slug:
+        description: "Folder inside episodes/ (e.g., ch14-probability)"
+        required: true
+        default: "ch14-probability"
+        type: string
+      format:
+        description: "Target aspect ratio"
+        required: true
+        default: "9x16"
+        type: choice
+        options: ["9x16", "16x9", "both"]
+      quality:
+        description: "draft = fast low-res preview | final = high-res release"
+        required: true
+        default: "draft"
+        type: choice
+        options: ["draft", "final"]
+      burn_captions:
+        description: "Burn Telugu captions.srt into 9:16 video"
+        required: true
+        default: true
+        type: boolean
+      enable_sfx:
+        description: "Generate zero-credit synthesized WAV SFX before rendering"
+        required: true
+        default: true
+        type: boolean
+      scene_name:
+        description: "Optional single scene class override (leave blank for defaults)"
+        required: false
+        default: ""
+        type: string
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install system deps (FFmpeg + Pango + Noto Sans Telugu)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends \
+            ffmpeg libcairo2-dev libpango1.0-dev pkg-config \
+            fonts-noto-core fonts-noto-ui-core
+          fc-cache -f
+
+      - name: Install Manim CE (zero-credit free stack)
+        run: pip install --quiet manim
+
+      - name: Generate zero-credit WAV sound effects
+        if: ${{ inputs.enable_sfx }}
+        run: python3 assets/sfx/generate_sfx.py
+
+      - name: Render requested scenes
+        env:
+          SLUG: ${{ inputs.episode_slug }}
+          FMT: ${{ inputs.format }}
+          QUAL: ${{ inputs.quality }}
+          BURN: ${{ inputs.burn_captions }}
+          SCENE: ${{ inputs.scene_name }}
+        run: |
+          mkdir -p dist
+          EP="episodes/${SLUG}"
+
+          if [ "$FMT" = "9x16" ] || [ "$FMT" = "both" ]; then
+            TARGET_9X16="${SCENE:-ProbabilityActive9x16}"
+            if [ "$QUAL" = "draft" ]; then
+              manim -ql -r 540,960 --fps 24 "${EP}/scenes_9x16.py" "$TARGET_9X16" -o reel_raw.mp4
+            else
+              manim -qh -r 1080,1920 --fps 30 "${EP}/scenes_9x16.py" "$TARGET_9X16" -o reel_raw.mp4
+            fi
+            RAW=$(find media -name "reel_raw.mp4" | head -n 1)
+            if [ -f "${EP}/audio_9x16.m4a" ]; then
+              MUX=(-i "$RAW" -i "${EP}/audio_9x16.m4a" -map 0:v -map 1:a -c:a aac -shortest)
+            else
+              MUX=(-i "$RAW" -c:a aac)
+            fi
+            if [ "$BURN" = "true" ] && [ -f "${EP}/captions.srt" ]; then
+              ffmpeg -y "${MUX[@]}" \
+                -vf "subtitles=${EP}/captions.srt:force_style='FontName=Noto Sans Telugu,FontSize=14,MarginV=120,PrimaryColour=&H00FFFFFF,OutlineColour=&H00060B16,Outline=2'" \
+                -c:v libx264 -crf 23 -preset medium -movflags +faststart \
+                "dist/${SLUG}_9x16_${QUAL}.mp4"
+            else
+              ffmpeg -y "${MUX[@]}" -c:v libx264 -crf 23 -preset medium -movflags +faststart "dist/${SLUG}_9x16_${QUAL}.mp4"
+            fi
+          fi
+
+          if [ "$FMT" = "16x9" ] || [ "$FMT" = "both" ]; then
+            if [ "$QUAL" = "draft" ]; then
+              RES="-ql --fps 24"
+            else
+              RES="-qh --fps 30"
+            fi
+            TARGETS="${SCENE:-Scene01CoinParadox Scene02DiceArena Scene03FaceCardsTrap Scene04ValuesAndChallenge}"
+            manim $RES "${EP}/scenes_16x9.py" $TARGETS
+            find media/videos/scenes_16x9 -name "Scene*.mp4" ! -path "*partial_movie_files*" -exec cp {} dist/ \;
+          fi
+
+          ls -lh dist/
+
+      - name: Upload video artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.episode_slug }}-${{ inputs.format }}-${{ inputs.quality }}
+          path: dist/*.mp4
+          retention-days: 7
