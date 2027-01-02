@@ -240,7 +240,7 @@ class ProbabilityActive9x16(Scene):
         d3 = frosted_dialogue(
             "Mythili", "#9d174d",
             "Sum = 8 → 5/36 • Doublet → 6/36 = 1/6!",
-            "Spot the diagonal pattern — zero rote!",
+            "See the diagonal? Easy to remember forever!",
             fill=GLASS_ROSE, y_pos=-5.4,
         )
 
@@ -254,11 +254,11 @@ class ProbabilityActive9x16(Scene):
         self.push_in_until(bg3, t_end("beat3_dice", 32.09), 1.035)
 
         # ====================================================================
-        # BEAT 4 (32.21 -> 42.80s): ADI LEFT — 52 CARDS ACTIVE-RECALL PAUSE
+        # BEAT 4 (32.21 -> 42.80s): ADI LEFT — 52 CARDS QUICK GUESS
         # ====================================================================
         bg4 = make_scene_bg(SCENES_DIR / "adi_left.jpg")
         q_card = glass_box(6.2, 3.85, fill=GLASS_MINT, fill_alpha=0.72).move_to(UP * 3.85 + RIGHT * 0.75)
-        q_head = te_text("PAUSE & CALL IT!\n52 Cards లో ఎన్ని Face Cards?", size=25, color="#065f46", weight="BOLD", max_width=5.6).move_to(q_card.get_top() + DOWN * 0.68)
+        q_head = te_text("మీరు చెప్పండి!\n52 Cards లో ఎన్ని Face Cards?", size=25, color="#065f46", weight="BOLD", max_width=5.6).move_to(q_card.get_top() + DOWN * 0.68)
         cards = VGroup(*[
             VGroup(
                 glass_box(1.12, 1.42, fill="#ffffff", fill_alpha=0.95, border=DAY_EMERALD if ch != "A♣" else DAY_ROSE, stroke_width=2.8, corner_radius=0.18),
@@ -271,7 +271,7 @@ class ProbabilityActive9x16(Scene):
         d4 = frosted_dialogue(
             "Adi", "#065f46",
             "Ace కూడా Face Card ఆ? 4? 12? 16?",
-            "Pick your answer before the timer hits 0!",
+            "Guess before the timer hits 0!",
             fill=GLASS_MINT, y_pos=-5.4,
         )
 
@@ -307,7 +307,7 @@ class ProbabilityActive9x16(Scene):
         d5 = frosted_dialogue(
             "Rama", "#1e40af",
             "Probability ఎప్పుడూ 0 నుండి 1 మధ్యే!",
-            "Sanity check: 1.2 or −0.3 can never exist!",
+            "Remember: 1.2 or −0.3 can never happen!",
             fill=GLASS_SKY, y_pos=-5.4,
         )
 
@@ -326,7 +326,7 @@ class ProbabilityActive9x16(Scene):
         # ====================================================================
         bg6 = make_scene_bg(SCENES_DIR / "group_all5.jpg")
         chal_card = glass_box(7.85, 2.25, fill=GLASS_CREAM, fill_alpha=0.72).move_to(UP * 4.55)
-        c_head = te_text("Comment Challenge!", size=22, color="#92400e", weight="BOLD").move_to(chal_card.get_top() + DOWN * 0.42)
+        c_head = te_text("Your Turn — Comment Below!", size=21, color="#92400e", weight="BOLD").move_to(chal_card.get_top() + DOWN * 0.42)
         c_q = te_text("P(win) = 0.35  →  P(not win) = ?", size=27, color=DAY_INK, weight="BOLD", max_width=7.1).move_to(chal_card.get_center() + DOWN * 0.02)
         c_link = te_text("Try Free Phone Lab: vr-together-lessons/probability/", size=18, color=DAY_BLUE, weight="BOLD", max_width=7.2).move_to(chal_card.get_bottom() + UP * 0.36)
 

@@ -53,13 +53,13 @@
       "id": "beat4_pause",
       "start": 24.15,
       "speaker": "adi",
-      "text": "పాజ్ అండ్ కాల్ ఇట్! యాభైరెండు కార్డ్స్‌లో ఎన్ని ఫేస్‌కార్డ్స్? ఏస్ కూడా ఫేస్‌కార్డా?",
-      "caption": "Pause & Call it! 52 Cards లో ఎన్ని Face Cards? Ace కూడానా?",
-      "spoken_text": "పాజ్ అండ్ కాల్ ఇట్! యాభైరెండు కార్డ్స్‌లో ఎన్ని ఫేస్‌కార్డ్స్? ఏస్ కూడా ఫేస్‌కార్డా?",
+      "text": "ఒక్క సెకండ్! యాభైరెండు కార్డ్స్‌లో ఎన్ని ఫేస్‌కార్డ్స్? ఏస్ కూడా ఫేస్‌కార్డా?",
+      "caption": "మీరు చెప్పండి! 52 Cards లో ఎన్ని Face Cards? Ace కూడానా?",
+      "spoken_text": "ఒక్క సెకండ్! యాభైరెండు కార్డ్స్‌లో ఎన్ని ఫేస్‌కార్డ్స్? ఏస్ కూడా ఫేస్‌కార్డా?",
       "path": "/home/antigravity/vr-together-videos/episodes/ch14-probability/voice_clips/beat4_pause.mp3",
-      "duration": 6.384,
+      "duration": 6.144,
       "actual_start": 32.21,
-      "actual_end": 38.59
+      "actual_end": 38.35
     },
     {
       "id": "beat4_ans",

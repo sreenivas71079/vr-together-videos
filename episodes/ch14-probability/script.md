@@ -20,8 +20,8 @@
   - **Mythili:** ఆగు Mahaveer! (Coin 1 = H, Coin 2 = T) మరియు (Coin 1 = T, Coin 2 = H) వేర్వేరు! మొత్తం 4 సమాన దారులు!
 - **[00:15–00:24] 8-Mark Dice Arena (`n(S) = 36`):**
   - **Mythili:** రెండు పాచికలు = 6 × 6 = 36! Sum = 8 అంటే diagonal లో 5/36! Doublet = 6/36 = 1/6!
-- **[00:24–00:31] Active-Recall Pause (5s Timer — Face-Card Trap):**
-  - **Adi:** Pause & Call it! 52 Cards లో ఎన్ని Face Cards? Ace కూడా Face Card ఆ?
+- **[00:24–00:31] Quick Guess (5s Timer — Face-Card Trap):**
+  - **Adi:** ఒక్క సెకండ్! యాభైరెండు కార్డ్స్‌లో ఎన్ని ఫేస్‌కార్డ్స్? ఏస్ కూడా ఫేస్‌కార్డా?
   - **Reveal:** 12 మాత్రమే! (J, Q, K × 4 suits). Ace is NOT a face card!
 - **[00:31–00:36] Formula Lock & Range Trap:**
   - **Rama:** `P(E) = n(E) / n(S)`! ఎప్పుడూ `0` మరియు `1` మధ్యే — `1.2` అంటే impossible!
