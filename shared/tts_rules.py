@@ -14,9 +14,9 @@ import re
 
 # Ordered longest-phrase first so multi-word terms like "face card ఆ" match before "card ఆ"
 TENGLISH_SANDHI_MAP: list[tuple[str, str]] = [
-    (r"\bface\s*card\s+ఆ", "ఫేస్ కార్డా"),
-    (r"\bface\s*card\s+ఏ", "ఫేస్ కార్డే"),
-    (r"\bface\s*cards?\s+ఏ", "ఫేస్ కార్డ్సే"),
+    (r"\bface\s*card\s+ఆ", "ఫేస్‌కార్డా"),
+    (r"\bface\s*card\s+ఏ", "ఫేస్‌కార్డే"),
+    (r"\bface\s*cards?\s+ఏ", "ఫేస్‌కార్డ్సే"),
     (r"\bimpossible\s+ఏ", "ఇంపాసిబులే"),
     (r"\bimpossible\s+ఆ", "ఇంపాసిబులా"),
     (r"\bpossible\s+ఆ", "పాసిబులా"),
@@ -43,7 +43,8 @@ TENGLISH_SANDHI_MAP: list[tuple[str, str]] = [
     # Telugu transliterated forms with stray spaces before vowel suffixes
     (r"ఛాన్స్\s+ఆ", "ఛాన్సా"),
     (r"రిజల్ట్స్\s+ఏ", "రిజల్ట్సే"),
-    (r"ఫేస్\s*కార్డ్\s+ఆ", "ఫేస్ కార్డా"),
+    (r"ఫేస్\s*కార్డ్\s+ఆ", "ఫేస్‌కార్డా"),
+    (r"ఫేస్\s+కార్డా", "ఫేస్‌కార్డా"),
     (r"సేమ్\s+ఆ", "సేమా"),
     (r"ఈక్వల్\s+ఆ", "ఈక్వలా"),
     (r"పాసిబుల్\s+ఆ", "పాసిబులా"),

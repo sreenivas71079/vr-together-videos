@@ -1,7 +1,8 @@
-"""Zero-credit multi-character Telugu + English neural voiceover builder.
-Uses Microsoft Edge neural voices via `edge-tts` (no API key, no paid credits)
-and applies `shared.tts_rules.apply_tenglish_sandhi()` so English + Telugu vowel
-suffixes (e.g., `ఛాన్సా?`, `రిజల్ట్సే`, `ఫేస్ కార్డా?`) flow with ZERO gap.
+"""Zero-credit multi-character Telugu + English neural voiceover builder (v3).
+Uses seamless Telugu-script Tenglish inside spoken dialogue so `edge-tts`
+NEVER pauses at Latin<->Telugu script switches (e.g., `ఛాన్సా?`, `రిజల్ట్సే`,
+`ఫేస్‌కార్డా?`, `డయాగనల్‌లో`, `ఇంపాసిబులే!`). Screen captions keep clean English
+textbook math terms.
 """
 import asyncio
 import json
@@ -14,7 +15,6 @@ sys.path.append(str(Path(__file__).resolve().parents[2]))
 import edge_tts
 from shared.tts_rules import apply_tenglish_sandhi
 
-# Distinct character voice profiles (te-IN neural voices handle Telugu + English terms naturally)
 VOICE_PROFILES = {
     "vasista":  {"voice": "te-IN-MohanNeural",  "rate": "-4%", "pitch": "-5Hz"},
     "mahaveer": {"voice": "te-IN-MohanNeural",  "rate": "+8%", "pitch": "+14Hz"},
@@ -23,64 +23,62 @@ VOICE_PROFILES = {
     "rama":     {"voice": "te-IN-MohanNeural",  "rate": "+2%", "pitch": "+2Hz"},
 }
 
-# Tight, natural Telugu + English lines synced to scenes_9x16.py beats.
-# `text` passes through apply_tenglish_sandhi() for seamless spoken pronunciation;
-# `caption` keeps crisp textbook English terms for learners on screen.
+# Seamless Telugu-script Tenglish for spoken TTS (zero script-switch gaps!)
 LINES = [
     {
         "id": "beat1_hook",
         "start": 0.15,
         "speaker": "vasista",
-        "text": "రెండు coins ఎగరేస్తే, హెడ్-హెడ్ కి, ఒక హెడ్ ఒక టైల్ కి ఒకే chance ఆ? కాదు బాబా! ఒకటి double likely!",
+        "text": "రెండు కాయిన్స్ ఎగరేస్తే, హెడ్-హెడ్‌కి, ఒక హెడ్ ఒక టైల్‌కి ఒకే ఛాన్సా? కాదు బాబా! ఒకటి డబుల్ లైక్లీ!",
         "caption": "2 Coins: HH కి, 1H+1T కి ఒకే chance ఆ? కాదు! ఒకటి DOUBLE likely!",
     },
     {
         "id": "beat2_trap",
         "start": 7.15,
         "speaker": "mahaveer",
-        "text": "సార్, మూడు results ఏ కదా — హెచ్ హెచ్, హెచ్ టి, టి టి! మరి one third ఎందుకు కాదు?",
+        "text": "సార్, మూడు రిజల్ట్సే కదా — హెచ్‌హెచ్, హెచ్‌టి, టిటి! మరి వన్‌థర్డ్ ఎందుకు కాదు?",
         "caption": "Mahaveer: 3 results ఏ కదా (HH, HT, TT) — 1/3 ఎందుకు కాదు?",
     },
     {
         "id": "beat2_split",
         "start": 11.4,
         "speaker": "mythili",
-        "text": "ఆగు మహావీర్! HT, TH వేర్వేరు! మొత్తం నాలుగు సమాన దారులు!",
+        "text": "ఆగు మహావీర్! హెచ్‌టి, టిహెచ్ వేర్వేరు! మొత్తం నాలుగు సమాన దారులు!",
         "caption": "Mythili: ఆగు! HT & TH వేర్వేరు — మొత్తం 4 సమాన దారులు!",
     },
     {
         "id": "beat3_dice",
         "start": 15.2,
         "speaker": "mythili",
-        "text": "రెండు పాచికలు అంటే 36. Sum eight కి diagonal లో five by thirty-six! Doublet అంటే one by six!",
+        "text": "రెండు పాచికలు అంటే ముప్పై ఆరు! సమ్ ఎయిట్‌కి డయాగనల్‌లో ఫైవ్ బై థర్టీసిక్స్! డబ్లెట్ అంటే వన్ బై సిక్స్!",
         "caption": "రెండు పాచికలు = 36! Sum = 8 → 5/36. Doublet → 6/36 = 1/6!",
     },
     {
         "id": "beat4_pause",
         "start": 24.15,
         "speaker": "adi",
-        "text": "Pause and call it! 52 cards లో ఎన్ని face cards? Ace కూడా face card ఆ?",
+        "text": "పాజ్ అండ్ కాల్ ఇట్! యాభైరెండు కార్డ్స్‌లో ఎన్ని ఫేస్‌కార్డ్స్? ఏస్ కూడా ఫేస్‌కార్డా?",
         "caption": "Pause & Call it! 52 Cards లో ఎన్ని Face Cards? Ace కూడానా?",
     },
     {
         "id": "beat4_ans",
         "start": 29.0,
         "speaker": "adi",
-        "text": "12 మాత్రమే! Ace face card కాదు!",
+        "text": "పన్నెండు మాత్రమే! ఏస్ ఫేస్‌కార్డ్ కాదు!",
         "caption": "Answer: 12 మాత్రమే! (J, Q, K × 4). Ace Face Card కాదు!",
     },
     {
         "id": "beat5_rule",
         "start": 31.2,
         "speaker": "rama",
-        "text": "P of E equals n of E by n of S! ఇది ఎప్పుడూ zero మరియు one మధ్యే. 1.2 impossible ఏ!",
+        "text": "పి ఆఫ్ ఇ ఈక్వల్స్ ఎన్ ఆఫ్ ఇ బై ఎన్ ఆఫ్ ఎస్! ఇది ఎప్పుడూ జీరో మరియు వన్ మధ్యే! వన్ పాయింట్ టూ ఇంపాసిబులే!",
         "caption": "P(E) = n(E)/n(S). 0 నుండి 1 మధ్యే — 1.2 అంటే impossible!",
     },
     {
         "id": "beat6_close",
         "start": 36.15,
         "speaker": "vasista",
-        "text": "P of win 0.35 అయితే P of not win ఎంత? Think, discover, and own it. We are together!",
+        "text": "పి ఆఫ్ విన్ జీరో పాయింట్ త్రీ ఫైవ్ అయితే, పి ఆఫ్ నాట్ విన్ ఎంత? థింక్, డిస్కవర్, అండ్ ఓన్ ఇట్. వి ఆర్ టుగెదర్!",
         "caption": "P(win)=0.35 → P(not win)=? Think, discover, and own it. We are together!",
     },
 ]
