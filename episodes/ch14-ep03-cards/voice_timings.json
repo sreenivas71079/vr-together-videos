@@ -1,0 +1,116 @@
+{
+  "total_duration": 129.91,
+  "lines": [
+    {
+      "id": "c01_intro",
+      "speaker": "vasista",
+      "text": "హలో పిల్లలూ! ఈరోజు యాభైరెండు ప్లేయింగ్ కార్డ్స్ రహస్యాన్ని ఒక్కసారి చూసేద్దాం! చాలామంది కార్డ్స్ ఆడకపోయినా సరే, ఈ ఒక్క పిక్చర్ చూస్తే చాలు — ప్రతి ప్రశ్న సులభమే!",
+      "caption": "Playing Cards Mastery: 52 Cards ని ఒక్క Picture తో నేర్చుకుందాం!",
+      "spoken_text": "హలో పిల్లలూ! ఈరోజు యాభైరెండు ప్లేయింగ్ కార్డ్స్ రహస్యాన్ని ఒక్కసారి చూసేద్దాం! చాలామంది కార్డ్స్ ఆడకపోయినా సరే, ఈ ఒక్క పిక్చర్ చూస్తే చాలు — ప్రతి ప్రశ్న సులభమే!",
+      "path": "/home/antigravity/vr-together-videos/episodes/ch14-ep03-cards/voice_clips/c01_intro.mp3",
+      "duration": 13.824,
+      "actual_start": 0.25,
+      "actual_end": 14.07
+    },
+    {
+      "id": "c02_colors_suits",
+      "speaker": "vasista",
+      "text": "మొత్తం యాభైరెండు కార్డ్స్! ఇందులో సగం ఎరుపు — ఇరవై ఆరు, సగం నలుపు — ఇరవై ఆరు! ఎరుపులో హార్ట్స్ పదమూడు, డైమండ్స్ పదమూడు! నలుపులో స్పేడ్స్ పదమూడు, క్లబ్స్ పదమూడు!",
+      "caption": "52 = 26 Red (13♥ + 13♦) + 26 Black (13♠ + 13♣)",
+      "spoken_text": "మొత్తం యాభైరెండు కార్డ్స్! ఇందులో సగం ఎరుపు — ఇరవై ఆరు, సగం నలుపు — ఇరవై ఆరు! ఎరుపులో హార్ట్స్ పదమూడు, డైమండ్స్ పదమూడు! నలుపులో స్పేడ్స్ పదమూడు, క్లబ్స్ పదమూడు!",
+      "path": "/home/antigravity/vr-together-videos/episodes/ch14-ep03-cards/voice_clips/c02_colors_suits.mp3",
+      "duration": 16.104,
+      "actual_start": 14.57,
+      "actual_end": 30.67
+    },
+    {
+      "id": "c03_face_trap",
+      "speaker": "mahaveer",
+      "text": "సార్, ఫేస్‌కార్డ్స్‌లో ఏస్‌ని కూడా కలిపి పదహారు అని రాయాలా?",
+      "caption": "Mahaveer: Face Cards లో Ace ని కలిపి 16 రాయాలా?",
+      "spoken_text": "సార్, ఫేస్‌కార్డ్స్‌లో ఏస్‌ని కూడా కలిపి పదహారు అని రాయాలా?",
+      "path": "/home/antigravity/vr-together-videos/episodes/ch14-ep03-cards/voice_clips/c03_face_trap.mp3",
+      "duration": 4.008,
+      "actual_start": 31.17,
+      "actual_end": 35.18
+    },
+    {
+      "id": "c04_face_fix",
+      "speaker": "mythili",
+      "text": "కాదు మహావీర్! ఏస్ మీద బొమ్మ ఉండదు! జాక్, క్వీన్, కింగ్ — ఈ మూడు మాత్రమే ఫేస్‌కార్డ్స్! నాలుగు సూట్లలో మూడు చొప్పున మొత్తం పన్నెండు ఫేస్‌కార్డ్స్! నాలుగు ఏస్‌లు, ముప్పై ఆరు నంబర్ కార్డ్స్ — మొత్తం యాభైరెండు!",
+      "caption": "12 Face (J,Q,K×4) + 4 Aces + 36 Numbers (2–10×4) = 52!",
+      "spoken_text": "కాదు మహావీర్! ఏస్ మీద బొమ్మ ఉండదు! జాక్, క్వీన్, కింగ్ — ఈ మూడు మాత్రమే ఫేస్‌కార్డ్స్! నాలుగు సూట్లలో మూడు చొప్పున మొత్తం పన్నెండు ఫేస్‌కార్డ్స్! నాలుగు ఏస్‌లు, ముప్పై ఆరు నంబర్ కార్డ్స్ — మొత్తం యాభైరెండు!",
+      "path": "/home/antigravity/vr-together-videos/episodes/ch14-ep03-cards/voice_clips/c04_face_fix.mp3",
+      "duration": 17.592,
+      "actual_start": 35.68,
+      "actual_end": 53.27
+    },
+    {
+      "id": "c05_basics",
+      "speaker": "adi",
+      "text": "ఇప్పుడు ఫటాఫట్ లెక్కలు! రెడ్ కార్డ్ ఇరవై ఆరు బై యాభైరెండు — వన్ బై టూ! స్పేడ్ కార్డ్ పదమూడు బై యాభైరెండు — వన్ బై ఫోర్! ఫేస్‌కార్డ్ పన్నెండు బై యాభైరెండు — త్రీ బై థర్టీన్!",
+      "caption": "Red = 1/2  |  Spade = 1/4  |  Face Card = 12/52 = 3/13!",
+      "spoken_text": "ఇప్పుడు ఫటాఫట్ లెక్కలు! రెడ్ కార్డ్ ఇరవై ఆరు బై యాభైరెండు — వన్ బై టూ! స్పేడ్ కార్డ్ పదమూడు బై యాభైరెండు — వన్ బై ఫోర్! ఫేస్‌కార్డ్ పన్నెండు బై యాభైరెండు — త్రీ బై థర్టీన్!",
+      "path": "/home/antigravity/vr-together-videos/episodes/ch14-ep03-cards/voice_clips/c05_basics.mp3",
+      "duration": 13.872,
+      "actual_start": 53.77,
+      "actual_end": 67.64
+    },
+    {
+      "id": "c06_combos",
+      "speaker": "mythili",
+      "text": "రెడ్ ఫేస్‌కార్డ్ అంటే హార్ట్స్, డైమండ్స్ లో ఆరు — సిక్స్ బై యాభైరెండు, అంటే త్రీ బై ట్వంటీసిక్స్! బ్లాక్ క్వీన్ రెండు — వన్ బై ట్వంటీసిక్స్! క్వీన్ ఆఫ్ హార్ట్స్ ఒక్కటే — వన్ బై యాభైరెండు!",
+      "caption": "Red Face = 3/26  |  Black Queen = 1/26  |  Queen of ♥ = 1/52!",
+      "spoken_text": "రెడ్ ఫేస్‌కార్డ్ అంటే హార్ట్స్, డైమండ్స్ లో ఆరు — సిక్స్ బై యాభైరెండు, అంటే త్రీ బై ట్వంటీసిక్స్! బ్లాక్ క్వీన్ రెండు — వన్ బై ట్వంటీసిక్స్! క్వీన్ ఆఫ్ హార్ట్స్ ఒక్కటే — వన్ బై యాభైరెండు!",
+      "path": "/home/antigravity/vr-together-videos/episodes/ch14-ep03-cards/voice_clips/c06_combos.mp3",
+      "duration": 13.92,
+      "actual_start": 68.14,
+      "actual_end": 82.06
+    },
+    {
+      "id": "c07_not_card",
+      "speaker": "rama",
+      "text": "నాట్ ఎ కింగ్ అడిగితే సులభం! యాభైరెండులో నాలుగు కింగ్స్ తీసేయండి — నలభై ఎనిమిది బై యాభైరెండు, అంటే ట్వెల్వ్ బై థర్టీన్! అదే వన్ మైనస్ ఫోర్ బై యాభైరెండు!",
+      "caption": "Not a King: (52 − 4)/52 = 48/52 = 12/13!",
+      "spoken_text": "నాట్ ఎ కింగ్ అడిగితే సులభం! యాభైరెండులో నాలుగు కింగ్స్ తీసేయండి — నలభై ఎనిమిది బై యాభైరెండు, అంటే ట్వెల్వ్ బై థర్టీన్! అదే వన్ మైనస్ ఫోర్ బై యాభైరెండు!",
+      "path": "/home/antigravity/vr-together-videos/episodes/ch14-ep03-cards/voice_clips/c07_not_card.mp3",
+      "duration": 12.912,
+      "actual_start": 82.56,
+      "actual_end": 95.47
+    },
+    {
+      "id": "c08_quiz",
+      "speaker": "adi",
+      "text": "ఒక్క సెకండ్! ఒక కార్డ్ తీస్తే అది ఏస్ కాకపోవడానికి ప్రాబబిలిటీ ఎంత?",
+      "caption": "మీ వంతు! P(Not an Ace) = ?",
+      "gap_after": 3.4,
+      "spoken_text": "ఒక్క సెకండ్! ఒక కార్డ్ తీస్తే అది ఏస్ కాకపోవడానికి ప్రాబబిలిటీ ఎంత?",
+      "path": "/home/antigravity/vr-together-videos/episodes/ch14-ep03-cards/voice_clips/c08_quiz.mp3",
+      "duration": 5.64,
+      "actual_start": 95.97,
+      "actual_end": 101.61
+    },
+    {
+      "id": "c08_ans",
+      "speaker": "adi",
+      "text": "కరెక్ట్! నాలుగు ఏస్‌లు తీసేస్తే నలభై ఎనిమిది బై యాభైరెండు — ట్వెల్వ్ బై థర్టీన్!",
+      "caption": "✓ (52 − 4)/52 = 48/52 = 12/13!",
+      "spoken_text": "కరెక్ట్! నాలుగు ఏస్‌లు తీసేస్తే నలభై ఎనిమిది బై యాభైరెండు — ట్వెల్వ్ బై థర్టీన్!",
+      "path": "/home/antigravity/vr-together-videos/episodes/ch14-ep03-cards/voice_clips/c08_ans.mp3",
+      "duration": 6.216,
+      "actual_start": 105.01,
+      "actual_end": 111.23
+    },
+    {
+      "id": "c09_close",
+      "speaker": "vasista",
+      "text": "అంతే పిల్లలూ! యాభైరెండు కార్డ్స్ మొత్తం మీ చేతిలో ఉన్నాయి! నెక్స్ట్ ఎపిసోడ్‌లో బ్యాగ్స్, బాల్స్ మరియు ఎక్స్ కనుక్కునే లెక్కలు చూద్దాం! థింక్, డిస్కవర్, అండ్ ఓన్ ఇట్. వి ఆర్ టుగెదర్!",
+      "caption": "Next: Bags & Unknown x • Think, discover, and own it. We are together!",
+      "spoken_text": "అంతే పిల్లలూ! యాభైరెండు కార్డ్స్ మొత్తం మీ చేతిలో ఉన్నాయి! నెక్స్ట్ ఎపిసోడ్‌లో బ్యాగ్స్, బాల్స్ మరియు ఎక్స్ కనుక్కునే లెక్కలు చూద్దాం! థింక్, డిస్కవర్, అండ్ ఓన్ ఇట్. వి ఆర్ టుగెదర్!",
+      "path": "/home/antigravity/vr-together-videos/episodes/ch14-ep03-cards/voice_clips/c09_close.mp3",
+      "duration": 16.68,
+      "actual_start": 111.73,
+      "actual_end": 128.41
+    }
+  ]
+}

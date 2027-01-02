@@ -1,0 +1,35 @@
+1
+00:00:00,250 --> 00:00:14,960
+Ch 14 Finale: Complete 13-Mark Revision & Courage Check!
+
+2
+00:00:15,460 --> 00:00:28,800
+1m + 4m + 8m = 13 Marks  •  Calm, clear & ready!
+
+3
+00:00:29,300 --> 00:00:46,820
+Q1: −0.5 ✗ & 1.2 ✗ (not in [0,1])  |  15% ✓ & 0.7 ✓
+
+4
+00:00:47,320 --> 00:00:58,530
+Q2: P(E) = 0.28  ⇒  P(not E) = 1 − 0.28 = 0.72 ✓
+
+5
+00:00:59,030 --> 00:01:13,050
+Q3: P(Red Face Card) = 6/52 = 3/26 ✓
+
+6
+00:01:13,550 --> 00:01:29,870
+Q4 (Two Dice): Sum=9 ⇒ 4/36 = 1/9  |  Doublet ⇒ 6/36 = 1/6!
+
+7
+00:01:30,370 --> 00:01:51,420
+Q5: 4 Red + x Green, P(G) = 3·P(R)  ⇒  x = 12 ✓
+
+8
+00:01:51,920 --> 00:02:08,910
+6-Step Full-Marks Answer Presentation Checklist!
+
+9
+00:02:09,410 --> 00:02:25,350
+Ch 14 Probability COMPLETE! • Think, discover, and own it. We are together!
