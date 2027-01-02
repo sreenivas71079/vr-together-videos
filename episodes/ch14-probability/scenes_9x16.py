@@ -139,7 +139,7 @@ class ProbabilityActive9x16(Scene):
         s1_ht = te_text("1H + 1T = 2/4 (50%!)", size=24, color=DAY_EMERALD, weight="BOLD").move_to(sky1.get_bottom() + UP * 0.36)
         d1b = frosted_dialogue(
             "Vasista Sir", "#0f2b4c",
-            "కాదు బాబా! ఒక దానికి DOUBLE chance!",
+            "కాదు రామా! ఒక దానికి DOUBLE chance!",
             "1 Head & 1 Tail happens TWICE as often!",
             fill=GLASS_MINT, y_pos=-5.35,
         )
